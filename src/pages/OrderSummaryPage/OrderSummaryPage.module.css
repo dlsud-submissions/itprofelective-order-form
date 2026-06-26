@@ -1,247 +1,198 @@
 /* ── OrderSummaryPage ─────────────────────────────────────── */
 
-.summary-hero {
-  background: var(--cream);
-  border-bottom: 1px solid var(--sky);
-  padding: 2.5rem 0 1.5rem;
-}
-.summary-hero h1 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-}
-.summary-hero p {
-  opacity: 0.6;
-  margin-top: 0.4rem;
-}
-
 .summary-layout {
   display: grid;
-  grid-template-columns: 1fr 360px;
+  grid-template-columns: 1fr 340px;
   gap: 2rem;
-  padding: 2.5rem 0 4rem;
   align-items: start;
 }
 
-/* Cart item list */
-.cart-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+/* Order items list */
+.order-list {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
-.cart-item {
-  background: var(--white);
-  border-radius: var(--radius-sm);
-  padding: 1rem 1.15rem;
+.order-list__header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1.5px solid var(--frost);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-list__header h3 {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--deep);
+}
+
+.order-list__edit-link {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ocean);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.order-list__edit-link:hover {
+  opacity: 0.7;
+}
+
+/* Order row */
+.order-row {
   display: flex;
   align-items: center;
   gap: 1rem;
-  box-shadow: var(--shadow);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--frost);
+  transition: background 0.15s;
 }
 
-.cart-item__emoji {
-  font-size: 2.2rem;
+.order-row:last-child {
+  border-bottom: none;
+}
+.order-row:hover {
+  background: var(--ice);
+}
+
+.order-row__img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--frost);
   flex-shrink: 0;
-  width: 52px;
-  text-align: center;
 }
 
-.cart-item__info {
+.order-row__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.order-row__info {
   flex: 1;
-  min-width: 0;
 }
 
-.cart-item__name {
+.order-row__name {
   font-family: "Nunito", sans-serif;
   font-weight: 800;
   font-size: 0.95rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cart-item__unit {
-  font-size: 0.78rem;
   color: var(--deep);
-  opacity: 0.5;
-  margin-top: 0.1rem;
+  margin-bottom: 0.2rem;
 }
 
-.cart-item__controls {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.qty-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: none;
-  background: var(--frost);
+.order-row__qty {
+  font-size: 0.82rem;
   color: var(--deep);
-  font-size: 1.1rem;
+  opacity: 0.55;
+}
+
+.order-row__price {
   font-family: "Nunito", sans-serif;
   font-weight: 900;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
-  line-height: 1;
-}
-.qty-btn:hover {
-  background: var(--sky);
+  font-size: 1rem;
+  color: var(--ocean);
+  text-align: right;
+  white-space: nowrap;
 }
 
-.qty-val {
-  width: 28px;
-  text-align: center;
+/* Bill card */
+.bill-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  position: sticky;
+  top: 90px;
+}
+
+.bill-card h3 {
   font-family: "Nunito", sans-serif;
   font-weight: 800;
-  font-size: 0.9rem;
-}
-
-.cart-item__subtotal {
-  font-family: "Nunito", sans-serif;
-  font-weight: 900;
   font-size: 1rem;
-  color: var(--ocean);
-  min-width: 72px;
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.remove-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
   color: var(--deep);
-  opacity: 0.35;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    opacity 0.15s,
-    color 0.15s;
-  flex-shrink: 0;
-}
-.remove-btn:hover {
-  opacity: 1;
-  color: var(--danger);
-}
-
-/* Empty cart */
-.empty-cart {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 3rem 2rem;
-  text-align: center;
-  box-shadow: var(--shadow);
-}
-.empty-cart p {
-  opacity: 0.5;
-  margin-top: 0.5rem;
-}
-
-/* Order note */
-.order-note {
-  margin-top: 1.25rem;
-}
-.order-note label {
-  display: block;
-  font-family: "Nunito", sans-serif;
-  font-weight: 700;
-  font-size: 0.85rem;
-  margin-bottom: 0.5rem;
-  color: var(--deep);
-  opacity: 0.7;
-}
-.order-note textarea {
-  width: 100%;
-  border: 2px solid var(--sky);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 1rem;
-  font-family: "Lato", sans-serif;
-  font-size: 0.9rem;
-  color: var(--deep);
-  resize: vertical;
-  min-height: 80px;
-  outline: none;
-  transition: border-color 0.15s;
-  background: var(--white);
-}
-.order-note textarea:focus {
-  border-color: var(--ocean);
-}
-
-/* Order sidebar */
-.order-sidebar {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-md);
-  position: sticky;
-  top: 80px;
-}
-
-.order-sidebar h3 {
-  font-size: 1rem;
   margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1.5px solid var(--sky);
 }
 
-.totals-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.totals-table tr td {
-  padding: 0.45rem 0;
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-size: 0.9rem;
   color: var(--deep);
+  margin-bottom: 0.75rem;
 }
-.totals-table tr td:last-child {
-  text-align: right;
-  font-weight: 700;
+
+.bill-row span:first-child {
+  opacity: 0.65;
 }
-.totals-table .vat-row td {
-  opacity: 0.55;
-  font-size: 0.83rem;
+
+.bill-row--total {
+  border-top: 2px solid var(--sky);
+  padding-top: 0.9rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
 }
-.totals-table .total-row td {
+
+.bill-row--total span:first-child {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  opacity: 1;
+  color: var(--deep);
+}
+
+.bill-row--total span:last-child {
   font-family: "Nunito", sans-serif;
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   color: var(--ocean);
-  padding-top: 0.75rem;
-  border-top: 2px solid var(--sky);
 }
 
-.sidebar-actions {
+/* Customer info recap */
+.customer-recap {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.customer-recap h3 {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--deep);
+  margin-bottom: 0.75rem;
+}
+
+.customer-recap__row {
   display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin-top: 1.25rem;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--deep);
+  margin-bottom: 0.4rem;
 }
 
-/* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 800px) {
+.customer-recap__row span:first-child {
+  opacity: 0.5;
+  min-width: 80px;
+  font-weight: 700;
+  font-family: "Nunito", sans-serif;
+}
+
+@media (max-width: 780px) {
   .summary-layout {
     grid-template-columns: 1fr;
   }
-  .order-sidebar {
+  .bill-card {
     position: static;
-  }
-}
-
-@media (max-width: 500px) {
-  .cart-item {
-    flex-wrap: wrap;
-  }
-  .cart-item__subtotal {
-    min-width: auto;
   }
 }

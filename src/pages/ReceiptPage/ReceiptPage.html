@@ -3,213 +3,246 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Receipt — Blubber Burgers</title>
+    <title>Receipt — The Snowy Pup Bistro</title>
     <link rel="stylesheet" href="../../styles/global.css" />
     <link rel="stylesheet" href="./ReceiptPage.module.css" />
-    <script
-      src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
-      defer
-    ></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   </head>
   <body>
-    <!-- ── Navbar ─────────────────────────────────────────── -->
-    <header class="navbar no-print">
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <header class="navbar">
       <div class="container navbar__inner">
         <a href="../MenuPage/MenuPage.html" class="navbar__logo">
-          🫧 Blubber<span>Burgers</span>
+          <img
+            src="../../assets/logo.png"
+            alt="The Snowy Pup Bistro logo"
+            class="navbar__logo-img"
+          />
+          <span class="navbar__brand">Snowy <span>Pup</span></span>
         </a>
-        <span class="navbar__tagline">Thick, juicy, arctic-fresh</span>
+        <div
+          style="
+            font-family: &quot;Nunito&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--ocean);
+          "
+        >
+          <i
+            data-lucide="map-pin"
+            style="
+              width: 14px;
+              height: 14px;
+              vertical-align: middle;
+              margin-right: 4px;
+            "
+          ></i>
+          Arctic Avenue, PH
+        </div>
       </div>
     </header>
 
-    <!-- ── Step bar ───────────────────────────────────────── -->
-    <div class="step-bar no-print">
-      <div class="container step-bar__inner">
-        <div class="step done">
-          <div class="step__num">✓</div>
-          <span>Menu</span>
+    <!-- ═══════════════════════════ PROGRESS ══════════════════════════ -->
+    <div class="container">
+      <div class="progress-bar">
+        <div class="progress-step done">
+          <div class="progress-step__circle">
+            <i data-lucide="check" style="width: 15px; height: 15px"></i>
+          </div>
+          <span class="progress-step__label">Menu</span>
         </div>
-        <div class="step__divider"></div>
-        <div class="step done">
-          <div class="step__num">✓</div>
-          <span>Order Summary</span>
+        <div class="progress-connector"></div>
+        <div class="progress-step done">
+          <div class="progress-step__circle">
+            <i data-lucide="check" style="width: 15px; height: 15px"></i>
+          </div>
+          <span class="progress-step__label">Summary</span>
         </div>
-        <div class="step__divider"></div>
-        <div class="step active">
-          <div class="step__num">3</div>
-          <span>Receipt</span>
+        <div class="progress-connector"></div>
+        <div class="progress-step active">
+          <div class="progress-step__circle">3</div>
+          <span class="progress-step__label">Receipt</span>
         </div>
       </div>
     </div>
 
-    <!-- ── Receipt ────────────────────────────────────────── -->
-    <main class="receipt-wrap">
+    <!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
+    <main class="page-content">
       <div class="container">
-        <div
-          style="text-align: center; margin-bottom: 1.75rem"
-          class="no-print"
-        >
-          <span class="section-label">Order Confirmed 🎉</span>
-          <h2 style="margin-top: 0.4rem">Here's your receipt</h2>
-          <p style="opacity: 0.55; font-size: 0.95rem; margin-top: 0.3rem">
-            Thank you for ordering from Blubber Burgers!
-          </p>
-        </div>
-
-        <!-- Paper receipt card -->
-        <div class="receipt" id="receipt-card">
-          <!-- Header -->
-          <div class="receipt__header">
-            <div class="receipt__brand">🫧 Blubber<span>Burgers</span></div>
-            <div class="receipt__tagline">Thick, juicy, arctic-fresh</div>
-            <div class="receipt__order-num" id="receipt-order-num">
-              ORDER #BB-0000
-            </div>
+        <div class="receipt-wrap">
+          <!-- Success header -->
+          <div class="receipt-success">
+            <div class="receipt-success__icon">🐾</div>
+            <h2>Order placed!</h2>
+            <p>Thanks for dining with us. Your food is on its way.</p>
           </div>
 
-          <!-- Body -->
-          <div class="receipt__body">
-            <!-- Meta row -->
-            <div class="receipt__meta">
-              <span id="receipt-date">—</span>
-              <span>Dine-in / Takeout</span>
+          <!-- Receipt card -->
+          <div class="receipt-card">
+            <div class="receipt-card__header">
+              <span class="receipt-card__brand"
+                >Snowy <span>Pup</span> Bistro</span
+              >
+              <span class="receipt-card__order-no" id="receiptOrderNo"
+                >#SPB-000000</span
+              >
             </div>
 
-            <hr class="receipt__dash" />
+            <!-- Customer info -->
+            <div class="receipt-info">
+              <div class="receipt-info__row">
+                <span class="receipt-info__label">Customer</span>
+                <span class="receipt-info__value" id="receiptName">—</span>
+              </div>
+              <div class="receipt-info__row">
+                <span class="receipt-info__label">Date &amp; Time</span>
+                <span class="receipt-info__value" id="receiptDate">—</span>
+              </div>
+            </div>
 
             <!-- Items -->
-            <div class="receipt__items" id="receipt-items">
-              <!-- populated by JS -->
-            </div>
-
-            <hr class="receipt__dash" />
+            <div class="receipt-items" id="receiptItems"></div>
 
             <!-- Totals -->
-            <div class="receipt__totals">
-              <div class="receipt__row">
+            <div class="receipt-totals">
+              <div class="receipt-total-row">
                 <span>Subtotal</span>
-                <span id="r-subtotal">₱0.00</span>
+                <span id="receiptSubtotal">$0.00</span>
               </div>
-              <div class="receipt__row receipt__row--vat">
-                <span>VAT (12%)</span>
-                <span id="r-vat">₱0.00</span>
+              <div class="receipt-total-row">
+                <span>Tax (8%)</span>
+                <span id="receiptTax">$0.00</span>
               </div>
-              <div class="receipt__row receipt__row--total">
+              <div class="receipt-total-row receipt-total-row--grand">
                 <span>Total</span>
-                <span id="r-total">₱0.00</span>
+                <span id="receiptTotal">$0.00</span>
               </div>
             </div>
 
-            <!-- Special note -->
-            <div class="receipt__note" id="receipt-note">
-              <strong>Special Instructions</strong>
-              <span id="receipt-note-text"></span>
+            <div class="receipt-card__footer">
+              Thank you for visiting The Snowy Pup Bistro 🐟 — come back soon!
             </div>
           </div>
-          <!-- /body -->
+          <!-- /receipt-card -->
 
-          <!-- Footer band -->
-          <div class="receipt__footer">
-            <p>Thank you for choosing Blubber Burgers! 🐾</p>
-            <p style="margin-top: 0.25rem">
-              Visit us again · blubberburgers.ph
-            </p>
+          <!-- Actions -->
+          <div class="receipt-actions">
+            <button class="btn btn--outline" onclick="window.print()">
+              <i data-lucide="printer" style="width: 16px; height: 16px"></i>
+              Print Receipt
+            </button>
+            <a
+              href="../MenuPage/MenuPage.html"
+              class="btn btn--primary"
+              id="newOrderBtn"
+            >
+              <i data-lucide="refresh-cw" style="width: 16px; height: 16px"></i>
+              New Order
+            </a>
           </div>
         </div>
-        <!-- /receipt card -->
-
-        <!-- Actions -->
-        <div class="receipt-actions no-print">
-          <button class="btn btn--primary" onclick="window.print()">
-            <i data-lucide="printer" style="width: 15px; height: 15px"></i>
-            Print Receipt
-          </button>
-          <a
-            href="../MenuPage/MenuPage.html"
-            class="btn btn--outline"
-            id="new-order-btn"
-          >
-            <i data-lucide="refresh-cw" style="width: 15px; height: 15px"></i>
-            New Order
-          </a>
-        </div>
+        <!-- /receipt-wrap -->
       </div>
     </main>
 
-    <!-- ── Footer ───────────────────────────────────────────── -->
-    <footer class="footer no-print">
-      <div class="container">
-        <span>© 2026 Blubber Burgers · Thick, juicy, arctic-fresh 🐾</span>
+    <!-- Wave into footer -->
+    <div class="wave-divider" style="background: var(--ice); margin-top: 5rem">
+      <svg
+        viewBox="0 0 1440 50"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,25 C360,55 1080,0 1440,25 L1440,50 L0,50 Z"
+          fill="#2c4a5a"
+        />
+      </svg>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© 2026 The Snowy Pup Bistro. All rights reserved.</span>
+        <span
+          >Made with
+          <i
+            data-lucide="heart"
+            style="
+              width: 13px;
+              height: 13px;
+              vertical-align: middle;
+              color: var(--sky);
+              display: inline-block;
+            "
+          ></i>
+          in the Arctic</span
+        >
       </div>
     </footer>
 
-    <!-- ── Scripts ──────────────────────────────────────────── -->
-    <script src="../../modules/cart.js"></script>
+    <!-- Image map -->
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        lucide.createIcons();
+      const ITEM_IMAGES = {
+        fish: "../../assets/fish-and-chips.png",
+        chicken: "../../assets/chicken-tenders.png",
+        onion: "../../assets/onion-rings.png",
+        lemonade: "../../assets/blue-lemonade.png",
+        milkshake: "../../assets/milkshake.png",
+      };
 
-        const cart = loadCart();
+      lucide.createIcons();
 
-        // Redirect if cart empty (user landed here directly)
-        if (cart.length === 0) {
-          window.location.href = "../MenuPage/MenuPage.html";
-          return;
-        }
+      const raw = sessionStorage.getItem("snowyPupOrder");
+      if (!raw) {
+        window.location.href = "../MenuPage/MenuPage.html";
+      }
 
-        // ── Order number ─────────────────────────────────
-        const orderNum =
-          "BB-" + String(Math.floor(Math.random() * 9000) + 1000);
-        document.getElementById("receipt-order-num").textContent =
-          `ORDER #${orderNum}`;
+      const order = JSON.parse(raw);
+      const { customerName, items, timestamp, orderNo, subtotal, tax, total } =
+        order;
 
-        // ── Date / time ──────────────────────────────────
-        const now = new Date();
-        const dateStr = now.toLocaleDateString("en-PH", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        });
-        const timeStr = now.toLocaleTimeString("en-PH", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-        document.getElementById("receipt-date").textContent =
-          `${dateStr} · ${timeStr}`;
+      // ── Populate header info ──
+      document.getElementById("receiptOrderNo").textContent = "#" + orderNo;
+      document.getElementById("receiptName").textContent = customerName;
+      document.getElementById("receiptDate").textContent = new Date(
+        timestamp,
+      ).toLocaleString("en-PH", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
 
-        // ── Line items ───────────────────────────────────
-        const itemsEl = document.getElementById("receipt-items");
-        cart.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "receipt__item";
-          row.innerHTML = `
-            <span class="receipt__item-name">${item.name}</span>
-            <span class="receipt__item-qty">×${item.qty}</span>
-            <span class="receipt__item-price">${peso(item.price * item.qty)}</span>`;
-          itemsEl.appendChild(row);
-        });
+      // ── Render items ──
+      const itemsContainer = document.getElementById("receiptItems");
+      items.forEach((item) => {
+        const imgSrc = ITEM_IMAGES[item.id] || "";
+        const imgEl = imgSrc
+          ? `<img src="${imgSrc}" alt="${item.name}" />`
+          : `<div style="width:100%;height:100%;background:var(--frost);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🍽️</div>`;
 
-        // ── Totals ───────────────────────────────────────
-        const { subtotal, vat, total } = calcTotals(cart);
-        document.getElementById("r-subtotal").textContent = peso(subtotal);
-        document.getElementById("r-vat").textContent = peso(vat);
-        document.getElementById("r-total").textContent = peso(total);
+        itemsContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="receipt-item">
+            <div class="receipt-item__img">${imgEl}</div>
+            <div class="receipt-item__name">
+              ${item.name}
+              <span class="receipt-item__qty"> ×${item.qty}</span>
+            </div>
+            <div class="receipt-item__price">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+        `,
+        );
+      });
 
-        // ── Note ─────────────────────────────────────────
-        const note = sessionStorage.getItem("bb_note") || "";
-        if (note) {
-          const noteEl = document.getElementById("receipt-note");
-          noteEl.style.display = "block";
-          document.getElementById("receipt-note-text").textContent = note;
-        }
+      // ── Totals ──
+      document.getElementById("receiptSubtotal").textContent =
+        `$${subtotal.toFixed(2)}`;
+      document.getElementById("receiptTax").textContent = `$${tax.toFixed(2)}`;
+      document.getElementById("receiptTotal").textContent =
+        `$${total.toFixed(2)}`;
 
-        // ── Clear cart on new order ───────────────────────
-        document
-          .getElementById("new-order-btn")
-          .addEventListener("click", () => {
-            clearCart();
-            sessionStorage.removeItem("bb_note");
-          });
+      // ── New order: clear sessionStorage ──
+      document.getElementById("newOrderBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("snowyPupOrder");
       });
     </script>
   </body>

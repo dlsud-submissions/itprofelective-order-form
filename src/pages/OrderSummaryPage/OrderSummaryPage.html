@@ -3,235 +3,311 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Order Summary — Blubber Burgers</title>
+    <title>Order Summary — The Snowy Pup Bistro</title>
     <link rel="stylesheet" href="../../styles/global.css" />
     <link rel="stylesheet" href="./OrderSummaryPage.module.css" />
-    <script
-      src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
-      defer
-    ></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   </head>
   <body>
-    <!-- ── Navbar ─────────────────────────────────────────── -->
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
     <header class="navbar">
       <div class="container navbar__inner">
         <a href="../MenuPage/MenuPage.html" class="navbar__logo">
-          🫧 Blubber<span>Burgers</span>
+          <img
+            src="../../assets/logo.png"
+            alt="The Snowy Pup Bistro logo"
+            class="navbar__logo-img"
+          />
+          <span class="navbar__brand">Snowy <span>Pup</span></span>
         </a>
-        <span class="navbar__tagline">Thick, juicy, arctic-fresh</span>
-        <a
-          href="../MenuPage/MenuPage.html"
-          class="btn btn--outline"
-          style="padding: 0.5rem 1.1rem; font-size: 0.85rem"
+        <div
+          style="
+            font-family: &quot;Nunito&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--ocean);
+          "
         >
-          <i data-lucide="arrow-left" style="width: 15px; height: 15px"></i>
-          Back to Menu
-        </a>
+          <i
+            data-lucide="map-pin"
+            style="
+              width: 14px;
+              height: 14px;
+              vertical-align: middle;
+              margin-right: 4px;
+            "
+          ></i>
+          Arctic Avenue, PH
+        </div>
       </div>
     </header>
 
-    <!-- ── Step bar ───────────────────────────────────────── -->
-    <div class="step-bar">
-      <div class="container step-bar__inner">
-        <div class="step done">
-          <div class="step__num">✓</div>
-          <span>Menu</span>
+    <!-- ═══════════════════════════ PROGRESS ══════════════════════════ -->
+    <div class="container">
+      <div class="progress-bar">
+        <div class="progress-step done">
+          <div class="progress-step__circle">
+            <i data-lucide="check" style="width: 15px; height: 15px"></i>
+          </div>
+          <span class="progress-step__label">Menu</span>
         </div>
-        <div class="step__divider"></div>
-        <div class="step active">
-          <div class="step__num">2</div>
-          <span>Order Summary</span>
+        <div class="progress-connector"></div>
+        <div class="progress-step active">
+          <div class="progress-step__circle">2</div>
+          <span class="progress-step__label">Summary</span>
         </div>
-        <div class="step__divider"></div>
-        <div class="step">
-          <div class="step__num">3</div>
-          <span>Receipt</span>
+        <div class="progress-connector"></div>
+        <div class="progress-step">
+          <div class="progress-step__circle">3</div>
+          <span class="progress-step__label">Receipt</span>
         </div>
       </div>
     </div>
 
-    <!-- ── Hero ───────────────────────────────────────────── -->
-    <div class="summary-hero">
+    <!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
+    <main class="page-content">
       <div class="container">
-        <span class="section-label">Review your order</span>
-        <h1>Order Summary</h1>
-        <p>Make sure everything looks right before you check out.</p>
-      </div>
-    </div>
+        <div class="page-header">
+          <span class="section-label">Step 2 of 3</span>
+          <h1>Review your order</h1>
+          <p>Everything look good? Place the order when you're ready.</p>
+        </div>
 
-    <!-- ── Layout ─────────────────────────────────────────── -->
-    <main>
-      <div class="container summary-layout">
-        <!-- Left: item list -->
-        <section>
-          <div class="cart-list" id="cart-list">
-            <!-- populated by JS -->
+        <div class="summary-layout">
+          <!-- Left: order list -->
+          <div>
+            <div class="order-list">
+              <div class="order-list__header">
+                <h3>Your Items</h3>
+                <a
+                  href="../MenuPage/MenuPage.html"
+                  class="order-list__edit-link"
+                >
+                  <i
+                    data-lucide="pencil"
+                    style="
+                      width: 13px;
+                      height: 13px;
+                      vertical-align: middle;
+                      margin-right: 3px;
+                    "
+                  ></i>
+                  Edit order
+                </a>
+              </div>
+              <!-- Rows injected by JS -->
+              <div id="orderRows"></div>
+            </div>
+
+            <!-- Customer recap -->
+            <div class="customer-recap">
+              <h3>
+                <i
+                  data-lucide="user"
+                  style="
+                    width: 15px;
+                    height: 15px;
+                    vertical-align: middle;
+                    margin-right: 5px;
+                  "
+                ></i>
+                Customer Details
+              </h3>
+              <div class="customer-recap__row">
+                <span>Name</span>
+                <span id="recapName">—</span>
+              </div>
+              <div class="customer-recap__row">
+                <span>Date</span>
+                <span id="recapDate">—</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Note -->
-          <div class="order-note" id="note-wrap" style="display: none">
-            <label for="order-note">Special instructions (optional)</label>
-            <textarea
-              id="order-note"
-              placeholder="e.g. No onions, extra sauce…"
-            ></textarea>
-          </div>
-        </section>
+          <!-- Right: bill card -->
+          <div class="bill-card">
+            <h3>
+              <i
+                data-lucide="receipt"
+                style="
+                  width: 16px;
+                  height: 16px;
+                  vertical-align: middle;
+                  margin-right: 5px;
+                "
+              ></i>
+              Bill
+            </h3>
 
-        <!-- Right: totals -->
-        <aside class="order-sidebar" id="order-sidebar">
-          <h3>🧾 Price Breakdown</h3>
-          <table class="totals-table">
-            <tr>
-              <td>Subtotal</td>
-              <td id="t-subtotal">₱0.00</td>
-            </tr>
-            <tr class="vat-row">
-              <td>VAT (12%)</td>
-              <td id="t-vat">₱0.00</td>
-            </tr>
-            <tr class="total-row">
-              <td>Total</td>
-              <td id="t-total">₱0.00</td>
-            </tr>
-          </table>
+            <div id="billRows"></div>
 
-          <div class="sidebar-actions">
-            <button class="btn btn--primary btn--full" id="place-order-btn">
+            <div class="bill-row" style="margin-top: 0.5rem">
+              <span>Subtotal</span>
+              <span id="billSubtotal">$0.00</span>
+            </div>
+            <div class="bill-row">
+              <span>Tax (8%)</span>
+              <span id="billTax">$0.00</span>
+            </div>
+            <div class="bill-row bill-row--total">
+              <span>Total</span>
+              <span id="billTotal">$0.00</span>
+            </div>
+
+            <button
+              class="btn btn--primary"
+              id="placeOrderBtn"
+              style="width: 100%; justify-content: center; padding: 0.8rem"
+            >
               Place Order
-              <i data-lucide="receipt" style="width: 15px; height: 15px"></i>
+              <i
+                data-lucide="arrow-right"
+                style="width: 16px; height: 16px"
+              ></i>
             </button>
-            <button class="btn btn--ghost btn--full" id="clear-cart-btn">
-              <i data-lucide="trash-2" style="width: 14px; height: 14px"></i>
-              Clear Cart
-            </button>
+            <a
+              href="../MenuPage/MenuPage.html"
+              class="btn btn--outline"
+              style="
+                width: 100%;
+                justify-content: center;
+                padding: 0.7rem;
+                margin-top: 0.65rem;
+                font-size: 0.88rem;
+              "
+            >
+              <i
+                data-lucide="chevron-left"
+                style="width: 15px; height: 15px"
+              ></i>
+              Back to Menu
+            </a>
           </div>
-        </aside>
+        </div>
+        <!-- /summary-layout -->
       </div>
     </main>
 
-    <!-- ── Footer ───────────────────────────────────────────── -->
+    <!-- Wave into footer -->
+    <div class="wave-divider" style="background: var(--ice); margin-top: 5rem">
+      <svg
+        viewBox="0 0 1440 50"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,25 C360,55 1080,0 1440,25 L1440,50 L0,50 Z"
+          fill="#2c4a5a"
+        />
+      </svg>
+    </div>
+
     <footer class="footer">
-      <div class="container">
-        <span>© 2026 Blubber Burgers · Thick, juicy, arctic-fresh 🐾</span>
+      <div class="container footer__inner">
+        <span>© 2026 The Snowy Pup Bistro. All rights reserved.</span>
+        <span
+          >Made with
+          <i
+            data-lucide="heart"
+            style="
+              width: 13px;
+              height: 13px;
+              vertical-align: middle;
+              color: var(--sky);
+              display: inline-block;
+            "
+          ></i>
+          in the Arctic</span
+        >
       </div>
     </footer>
 
-    <!-- ── Scripts ──────────────────────────────────────────── -->
-    <script src="../../modules/cart.js"></script>
+    <!-- Image map keyed by item id -->
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        lucide.createIcons();
-        renderSummary();
+      const ITEM_IMAGES = {
+        fish: "../../assets/fish-and-chips.png",
+        chicken: "../../assets/chicken-tenders.png",
+        onion: "../../assets/onion-rings.png",
+        lemonade: "../../assets/blue-lemonade.png",
+        milkshake: "../../assets/milkshake.png",
+      };
 
-        document
-          .getElementById("place-order-btn")
-          .addEventListener("click", () => {
-            const cart = loadCart();
-            if (cart.length === 0) {
-              alert("Your cart is empty! Go add some items first.");
-              return;
-            }
-            // save note
-            const note = document.getElementById("order-note").value.trim();
-            sessionStorage.setItem("bb_note", note);
-            window.location.href = "../ReceiptPage/ReceiptPage.html";
-          });
+      lucide.createIcons();
 
-        document
-          .getElementById("clear-cart-btn")
-          .addEventListener("click", () => {
-            if (confirm("Clear all items from your cart?")) {
-              clearCart();
-              renderSummary();
-            }
-          });
+      // ── Load order from sessionStorage ──
+      const raw = sessionStorage.getItem("snowyPupOrder");
+      if (!raw) {
+        window.location.href = "../MenuPage/MenuPage.html";
+      }
+
+      const order = JSON.parse(raw);
+      const { customerName, items, timestamp } = order;
+
+      // ── Populate customer recap ──
+      document.getElementById("recapName").textContent = customerName;
+      document.getElementById("recapDate").textContent = new Date(
+        timestamp,
+      ).toLocaleString("en-PH", {
+        dateStyle: "medium",
+        timeStyle: "short",
       });
 
-      function renderSummary() {
-        const cart = loadCart();
-        const list = document.getElementById("cart-list");
-        const note = document.getElementById("note-wrap");
-        list.innerHTML = "";
+      // ── Render order rows ──
+      const rowsContainer = document.getElementById("orderRows");
+      items.forEach((item) => {
+        const imgSrc = ITEM_IMAGES[item.id] || "";
+        const imgEl = imgSrc
+          ? `<img src="${imgSrc}" alt="${item.name}" />`
+          : `<div style="width:100%;height:100%;background:var(--frost);display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🍽️</div>`;
 
-        if (cart.length === 0) {
-          list.innerHTML = `
-            <div class="empty-cart">
-              <div style="font-size:3.5rem;">🛒</div>
-              <h3 style="margin-top:0.75rem;">Your cart is empty</h3>
-              <p>Head back to the menu and add some items!</p>
-              <a href="../MenuPage/MenuPage.html" class="btn btn--primary"
-                 style="margin-top:1.25rem;">
-                Browse Menu
-              </a>
-            </div>`;
-          note.style.display = "none";
-          updateTotals({ subtotal: 0, vat: 0, total: 0 });
-          return;
-        }
-
-        note.style.display = "";
-
-        // Emoji map (fallback for items without images)
-        const emojiMap = {
-          "bb-classic": "🍔",
-          "bb-double": "🍔",
-          "bb-crispy": "🍗",
-          "bb-fries": "🍟",
-          "bb-rings": "🧅",
-          "bb-shake": "🥤",
-        };
-
-        cart.forEach((item) => {
-          const div = document.createElement("div");
-          div.className = "cart-item";
-          div.dataset.id = item.id;
-          div.innerHTML = `
-            <div class="cart-item__emoji">${emojiMap[item.id] ?? "🍽️"}</div>
-            <div class="cart-item__info">
-              <div class="cart-item__name">${item.name}</div>
-              <div class="cart-item__unit">₱${item.price.toFixed(2)} each</div>
+        rowsContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="order-row">
+            <div class="order-row__img">${imgEl}</div>
+            <div class="order-row__info">
+              <p class="order-row__name">${item.name}</p>
+              <p class="order-row__qty">× ${item.qty}</p>
             </div>
-            <div class="cart-item__controls">
-              <button class="qty-btn" data-action="minus">−</button>
-              <span class="qty-val">${item.qty}</span>
-              <button class="qty-btn" data-action="plus">+</button>
-            </div>
-            <div class="cart-item__subtotal">${peso(item.price * item.qty)}</div>
-            <button class="remove-btn" aria-label="Remove item">
-              <i data-lucide="x" style="width:14px;height:14px;"></i>
-            </button>`;
+            <div class="order-row__price">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+        `,
+        );
+      });
 
-          // Qty controls
-          div
-            .querySelector("[data-action='minus']")
-            .addEventListener("click", () => {
-              updateQty(item.id, item.qty - 1);
-              renderSummary();
-            });
-          div
-            .querySelector("[data-action='plus']")
-            .addEventListener("click", () => {
-              updateQty(item.id, item.qty + 1);
-              renderSummary();
-            });
-          div.querySelector(".remove-btn").addEventListener("click", () => {
-            updateQty(item.id, 0);
-            renderSummary();
-          });
+      // ── Render bill rows ──
+      const billRowsContainer = document.getElementById("billRows");
+      items.forEach((item) => {
+        billRowsContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="bill-row">
+            <span>${item.name} ×${item.qty}</span>
+            <span>$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        `,
+        );
+      });
 
-          list.appendChild(div);
-        });
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const tax = subtotal * 0.08;
+      const total = subtotal + tax;
 
-        lucide.createIcons();
-        updateTotals(calcTotals(cart));
-      }
+      document.getElementById("billSubtotal").textContent =
+        `$${subtotal.toFixed(2)}`;
+      document.getElementById("billTax").textContent = `$${tax.toFixed(2)}`;
+      document.getElementById("billTotal").textContent = `$${total.toFixed(2)}`;
 
-      function updateTotals({ subtotal, vat, total }) {
-        document.getElementById("t-subtotal").textContent = peso(subtotal);
-        document.getElementById("t-vat").textContent = peso(vat);
-        document.getElementById("t-total").textContent = peso(total);
-      }
+      // ── Place order ──
+      document.getElementById("placeOrderBtn").addEventListener("click", () => {
+        // Persist final totals
+        order.subtotal = subtotal;
+        order.tax = tax;
+        order.total = total;
+        order.orderNo = "SPB-" + Date.now().toString().slice(-6);
+        sessionStorage.setItem("snowyPupOrder", JSON.stringify(order));
+        window.location.href = "../ReceiptPage/ReceiptPage.html";
+      });
     </script>
   </body>
 </html>

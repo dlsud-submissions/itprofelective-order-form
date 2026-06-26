@@ -1,104 +1,69 @@
 /* ── MenuPage ─────────────────────────────────────────────── */
 
-/* Hero banner */
-.menu-hero {
-  background: var(--deep);
-  color: var(--white);
-  padding: 3.5rem 0 2rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.menu-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at 60% 40%,
-    rgba(123, 175, 196, 0.18) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.menu-hero h1 {
-  color: var(--white);
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-.menu-hero h1 em {
-  font-style: normal;
-  color: var(--sky);
-}
-.menu-hero p {
-  color: var(--sky);
-  opacity: 0.8;
-  margin-top: 0.5rem;
-  font-size: 1.05rem;
-}
-
-/* Category tabs */
-.category-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  padding: 2rem 0 0;
-}
-
-.tab {
-  padding: 0.45rem 1.1rem;
-  border-radius: 50px;
-  font-family: "Nunito", sans-serif;
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-  border: 2px solid var(--sky);
-  background: transparent;
-  color: var(--deep);
-  transition:
-    background 0.16s,
-    color 0.16s,
-    border-color 0.16s;
-}
-.tab:hover,
-.tab.active {
-  background: var(--ocean);
-  border-color: var(--ocean);
-  color: var(--white);
-}
-
-/* Menu section */
-.menu-section {
-  padding: 2.5rem 0 4rem;
-}
-
-.menu-section__label {
+/* Customer info strip */
+.customer-strip {
+  background: var(--cream);
+  border: 1.5px solid var(--sky);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
-.menu-section__label h3 {
-  font-size: 1.1rem;
+
+.customer-strip label {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
   color: var(--deep);
+  white-space: nowrap;
 }
-.menu-section__divider {
+
+.customer-strip input {
   flex: 1;
-  height: 1.5px;
-  background: var(--sky);
-  opacity: 0.5;
+  min-width: 180px;
+  padding: 0.6rem 1rem;
+  border-radius: 50px;
+  border: 2px solid var(--sky);
+  background: var(--white);
+  font-family: "Lato", sans-serif;
+  font-size: 0.95rem;
+  color: var(--deep);
+  outline: none;
+  transition: border-color 0.16s;
+}
+
+.customer-strip input:focus {
+  border-color: var(--ocean);
 }
 
 /* Menu grid */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
   margin-bottom: 2.5rem;
 }
 
-/* Menu card */
+/* Category section */
+.menu-category-label {
+  grid-column: 1 / -1;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean);
+  background: var(--frost);
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: -0.25rem;
+}
+
+/* Menu item card */
 .menu-card {
   background: var(--white);
   border-radius: var(--radius);
@@ -110,6 +75,7 @@
   display: flex;
   flex-direction: column;
 }
+
 .menu-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-md);
@@ -119,50 +85,44 @@
   width: 100%;
   aspect-ratio: 4/3;
   background: var(--frost);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  position: relative;
   overflow: hidden;
+  position: relative;
 }
 
-.menu-card__badge {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-  background: var(--ocean);
-  color: var(--white);
-  font-family: "Nunito", sans-serif;
-  font-weight: 700;
-  font-size: 0.7rem;
-  padding: 0.18rem 0.55rem;
-  border-radius: 50px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.menu-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.menu-card:hover .menu-card__img img {
+  transform: scale(1.04);
 }
 
 .menu-card__body {
-  padding: 1rem 1.1rem 1.2rem;
+  padding: 1.1rem 1.2rem 1.25rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  flex: 1;
 }
 
 .menu-card__name {
   font-family: "Nunito", sans-serif;
   font-weight: 800;
-  font-size: 0.98rem;
-  margin-bottom: 0.25rem;
+  font-size: 1rem;
   color: var(--deep);
+  margin-bottom: 0.3rem;
 }
 
 .menu-card__desc {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--deep);
   opacity: 0.6;
-  margin-bottom: 0.85rem;
-  line-height: 1.4;
+  line-height: 1.5;
+  margin-bottom: 1rem;
   flex: 1;
 }
 
@@ -170,30 +130,30 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  margin-top: auto;
 }
 
 .menu-card__price {
   font-family: "Nunito", sans-serif;
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--ocean);
 }
 
-/* Qty stepper + add */
-.qty-row {
+/* Qty controls */
+.qty-controls {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 .qty-btn {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: none;
+  border: 2px solid var(--sky);
   background: var(--frost);
-  color: var(--deep);
+  color: var(--ocean);
   font-size: 1.1rem;
   font-family: "Nunito", sans-serif;
   font-weight: 900;
@@ -201,97 +161,72 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s;
   line-height: 1;
-}
-.qty-btn:hover {
-  background: var(--sky);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
-.qty-val {
-  width: 28px;
-  text-align: center;
+.qty-btn:hover {
+  background: var(--ocean);
+  border-color: var(--ocean);
+  color: var(--white);
+}
+
+.qty-display {
   font-family: "Nunito", sans-serif;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--deep);
+  min-width: 20px;
+  text-align: center;
 }
 
-.add-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  background: var(--frost);
-  color: var(--ocean);
-  font-size: 1.2rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    background 0.16s,
-    color 0.16s;
-}
-.add-btn:hover {
-  background: var(--ocean);
-  color: var(--white);
-}
-.add-btn.added {
-  background: var(--ocean);
-  color: var(--white);
-}
-
-/* Sticky cart bar */
+/* Cart summary bar */
 .cart-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  position: sticky;
+  bottom: 1.5rem;
   z-index: 50;
-  background: var(--deep);
-  color: var(--white);
-  padding: 0.85rem 0;
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
-  box-shadow: 0 -4px 20px rgba(44, 74, 90, 0.2);
-}
-.cart-bar.visible {
-  transform: translateY(0);
+  pointer-events: none;
 }
 
 .cart-bar__inner {
+  background: var(--deep);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  box-shadow: 0 8px 40px rgba(44, 74, 90, 0.35);
+  pointer-events: all;
+  flex-wrap: wrap;
 }
 
 .cart-bar__info {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
+
 .cart-bar__count {
   font-family: "Nunito", sans-serif;
   font-weight: 700;
-  font-size: 0.82rem;
-  opacity: 0.65;
+  font-size: 0.9rem;
+  opacity: 0.7;
 }
+
 .cart-bar__total {
   font-family: "Nunito", sans-serif;
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   color: var(--sky);
 }
 
-/* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 640px) {
-  .menu-hero {
-    padding: 2.5rem 0 1.5rem;
-  }
+@media (max-width: 600px) {
   .menu-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
   }
 }
 

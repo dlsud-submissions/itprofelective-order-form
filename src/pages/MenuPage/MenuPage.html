@@ -3,362 +3,465 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Menu — Blubber Burgers</title>
+    <title>Menu — The Snowy Pup Bistro</title>
     <link rel="stylesheet" href="../../styles/global.css" />
     <link rel="stylesheet" href="./MenuPage.module.css" />
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   </head>
   <body>
-
-    <!-- ── Navbar ─────────────────────────────────────────── -->
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
     <header class="navbar">
       <div class="container navbar__inner">
-        <a href="./MenuPage.html" class="navbar__logo">
-          🫧 Blubber<span>Burgers</span>
+        <a href="#" class="navbar__logo">
+          <img
+            src="../../assets/logo.png"
+            alt="The Snowy Pup Bistro logo"
+            class="navbar__logo-img"
+          />
+          <span class="navbar__brand">Snowy <span>Pup</span></span>
         </a>
-        <span class="navbar__tagline">Thick, juicy, arctic-fresh</span>
-        <button class="btn btn--outline" id="nav-cart-btn"
-          style="padding:0.5rem 1.1rem; font-size:0.85rem;">
-          <i data-lucide="shopping-cart" style="width:15px;height:15px;"></i>
-          Cart (<span id="nav-cart-count">0</span>)
-        </button>
+        <div
+          style="
+            font-family: &quot;Nunito&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--ocean);
+          "
+        >
+          <i
+            data-lucide="map-pin"
+            style="
+              width: 14px;
+              height: 14px;
+              vertical-align: middle;
+              margin-right: 4px;
+            "
+          ></i>
+          Arctic Avenue, PH
+        </div>
       </div>
     </header>
 
-    <!-- ── Step bar ───────────────────────────────────────── -->
-    <div class="step-bar">
-      <div class="container step-bar__inner">
-        <div class="step active">
-          <div class="step__num">1</div>
-          <span>Menu</span>
+    <!-- ═══════════════════════════ PROGRESS ══════════════════════════ -->
+    <div class="container">
+      <div class="progress-bar">
+        <div class="progress-step active">
+          <div class="progress-step__circle">1</div>
+          <span class="progress-step__label">Menu</span>
         </div>
-        <div class="step__divider"></div>
-        <div class="step">
-          <div class="step__num">2</div>
-          <span>Order Summary</span>
+        <div class="progress-connector"></div>
+        <div class="progress-step">
+          <div class="progress-step__circle">2</div>
+          <span class="progress-step__label">Summary</span>
         </div>
-        <div class="step__divider"></div>
-        <div class="step">
-          <div class="step__num">3</div>
-          <span>Receipt</span>
+        <div class="progress-connector"></div>
+        <div class="progress-step">
+          <div class="progress-step__circle">3</div>
+          <span class="progress-step__label">Receipt</span>
         </div>
       </div>
     </div>
 
-    <!-- ── Hero ───────────────────────────────────────────── -->
-    <section class="menu-hero">
+    <!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
+    <main class="page-content">
       <div class="container">
-        <span class="section-label" style="background:rgba(184,220,232,0.15);color:var(--sky);">
-          Order Fresh
-        </span>
-        <h1>Build your <em>perfect</em> order</h1>
-        <p>Arctic-inspired burgers, shakes & sides — delivered with love 🐾</p>
-      </div>
-    </section>
+        <!-- Page header -->
+        <div class="page-header">
+          <span class="section-label">Step 1 of 3</span>
+          <h1>What are you craving?</h1>
+          <p>Pick your favourites — we'll hold them cold until you're ready.</p>
+        </div>
 
-    <!-- Wave -->
-    <div class="wave-divider" style="background:var(--deep);">
-      <svg viewBox="0 0 1440 55" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0,30 C360,60 1080,0 1440,30 L1440,55 L0,55 Z" fill="var(--ice)" />
+        <!-- Customer name -->
+        <div class="customer-strip">
+          <label for="customerName">
+            <i
+              data-lucide="user"
+              style="
+                width: 16px;
+                height: 16px;
+                vertical-align: middle;
+                margin-right: 4px;
+              "
+            ></i>
+            Your name:
+          </label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="e.g. Maria Santos"
+            autocomplete="name"
+          />
+        </div>
+
+        <!-- ── MAIN DISHES ──────────────────────────────────────── -->
+        <div class="menu-grid" id="menuGrid">
+          <div class="menu-category-label">🍔 Main Dishes</div>
+
+          <!-- Classic Whitecoat Burger — no dedicated image, use a placeholder bg -->
+          <div
+            class="menu-card"
+            data-id="burger"
+            data-name="Classic Whitecoat Burger"
+            data-price="14.99"
+          >
+            <div
+              class="menu-card__img"
+              style="
+                background: var(--pup);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 4rem;
+              "
+            >
+              🍔
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Classic Whitecoat Burger</p>
+              <p class="menu-card__desc">
+                Juicy premium beef patty, white cheddar, crispy snowy slaw, and
+                house secret sauce on a toasted brioche bun.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">$14.99</span>
+                <div class="qty-controls">
+                  <button class="qty-btn qty-btn--minus" aria-label="Decrease">
+                    −
+                  </button>
+                  <span class="qty-display">0</span>
+                  <button class="qty-btn qty-btn--plus" aria-label="Increase">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ice Floe Fish & Chips -->
+          <div
+            class="menu-card"
+            data-id="fish"
+            data-name="Ice Floe Fish &amp; Chips"
+            data-price="17.50"
+          >
+            <div class="menu-card__img">
+              <img
+                src="../../assets/fish-and-chips.png"
+                alt="Ice Floe Fish &amp; Chips"
+              />
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Ice Floe Fish &amp; Chips</p>
+              <p class="menu-card__desc">
+                Golden beer-battered cod fillets over sea-salt seasoned fries
+                with arctic tartar sauce.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">$17.50</span>
+                <div class="qty-controls">
+                  <button class="qty-btn qty-btn--minus" aria-label="Decrease">
+                    −
+                  </button>
+                  <span class="qty-display">0</span>
+                  <button class="qty-btn qty-btn--plus" aria-label="Increase">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chilly Flappin' Chicken Tenders -->
+          <div
+            class="menu-card"
+            data-id="chicken"
+            data-name="Chilly Flappin' Chicken Tenders"
+            data-price="13.50"
+          >
+            <div class="menu-card__img">
+              <img
+                src="../../assets/chicken-tenders.png"
+                alt="Chilly Flappin' Chicken Tenders"
+              />
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Chilly Flappin' Chicken Tenders</p>
+              <p class="menu-card__desc">
+                Crispy buttermilk chicken strips with a cool glacier garlic
+                dipping sauce.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">$13.50</span>
+                <div class="qty-controls">
+                  <button class="qty-btn qty-btn--minus" aria-label="Decrease">
+                    −
+                  </button>
+                  <span class="qty-display">0</span>
+                  <button class="qty-btn qty-btn--plus" aria-label="Increase">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── SIDES ─────────────────────────────────────────── -->
+          <div class="menu-category-label">🧅 Sides</div>
+
+          <!-- Arctic Circle Onion Rings -->
+          <div
+            class="menu-card"
+            data-id="onion"
+            data-name="Arctic Circle Onion Rings"
+            data-price="8.99"
+          >
+            <div class="menu-card__img">
+              <img
+                src="../../assets/onion-rings.png"
+                alt="Arctic Circle Onion Rings"
+              />
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Arctic Circle Onion Rings</p>
+              <p class="menu-card__desc">
+                Thick-cut sweet onions battered and fried to a perfect golden
+                crunch.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">$8.99</span>
+                <div class="qty-controls">
+                  <button class="qty-btn qty-btn--minus" aria-label="Decrease">
+                    −
+                  </button>
+                  <span class="qty-display">0</span>
+                  <button class="qty-btn qty-btn--plus" aria-label="Increase">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── BEVERAGES & DESSERTS ──────────────────────────── -->
+          <div class="menu-category-label">🥤 Beverages &amp; Desserts</div>
+
+          <!-- Glacier Blue Lemonade -->
+          <div
+            class="menu-card"
+            data-id="lemonade"
+            data-name="Glacier Blue Lemonade"
+            data-price="7.99"
+          >
+            <div class="menu-card__img">
+              <img
+                src="../../assets/blue-lemonade.png"
+                alt="Glacier Blue Lemonade"
+              />
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Glacier Blue Lemonade</p>
+              <p class="menu-card__desc">
+                Icy-cold sweet lemonade infused with blue raspberry syrup,
+                served over crushed ice.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">$7.99</span>
+                <div class="qty-controls">
+                  <button class="qty-btn qty-btn--minus" aria-label="Decrease">
+                    −
+                  </button>
+                  <span class="qty-display">0</span>
+                  <button class="qty-btn qty-btn--plus" aria-label="Increase">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- The Frosty Pup Milkshake -->
+          <div
+            class="menu-card"
+            data-id="milkshake"
+            data-name="The Frosty Pup Milkshake"
+            data-price="9.99"
+          >
+            <div class="menu-card__img">
+              <img
+                src="../../assets/milkshake.png"
+                alt="The Frosty Pup Milkshake"
+              />
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">The Frosty Pup Milkshake</p>
+              <p class="menu-card__desc">
+                Ultra-thick vanilla bean milkshake with whipped cream and white
+                chocolate shavings.
+              </p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">$9.99</span>
+                <div class="qty-controls">
+                  <button class="qty-btn qty-btn--minus" aria-label="Decrease">
+                    −
+                  </button>
+                  <span class="qty-display">0</span>
+                  <button class="qty-btn qty-btn--plus" aria-label="Increase">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /menu-grid -->
+      </div>
+      <!-- /container -->
+    </main>
+
+    <!-- ═══════════════════════════ STICKY CART BAR ═══════════════════ -->
+    <div class="cart-bar" id="cartBar" style="display: none">
+      <div class="container">
+        <div class="cart-bar__inner">
+          <div class="cart-bar__info">
+            <i
+              data-lucide="shopping-cart"
+              style="width: 20px; height: 20px; color: var(--sky)"
+            ></i>
+            <span class="cart-bar__count" id="cartCount">0 items</span>
+            <span class="cart-bar__total" id="cartTotal">$0.00</span>
+          </div>
+          <button
+            class="btn btn--primary"
+            id="proceedBtn"
+            style="padding: 0.6rem 1.5rem"
+          >
+            Review Order
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave into footer -->
+    <div class="wave-divider" style="background: var(--ice); margin-top: 5rem">
+      <svg
+        viewBox="0 0 1440 50"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,25 C360,55 1080,0 1440,25 L1440,50 L0,50 Z"
+          fill="#2c4a5a"
+        />
       </svg>
     </div>
 
-    <!-- ── Menu ───────────────────────────────────────────── -->
-    <main class="menu-section">
-      <div class="container">
-
-        <!-- Category tabs -->
-        <div class="category-tabs">
-          <button class="tab active" data-cat="all">All</button>
-          <button class="tab" data-cat="burgers">Burgers</button>
-          <button class="tab" data-cat="sides">Sides</button>
-          <button class="tab" data-cat="drinks">Drinks</button>
-        </div>
-
-        <!-- ── Burgers ─────────────────────────────────────── -->
-        <div id="cat-burgers" class="menu-section__label" style="margin-top:2rem;">
-          <h3>🍔 Burgers</h3>
-          <div class="menu-section__divider"></div>
-        </div>
-
-        <div class="menu-grid" data-cat="burgers">
-
-          <!-- 1 -->
-          <div class="menu-card" data-id="bb-classic" data-name="Classic Blubber Burger"
-               data-price="199" data-cat="burgers">
-            <div class="menu-card__img">
-              🍔
-              <span class="menu-card__badge">Bestseller</span>
-            </div>
-            <div class="menu-card__body">
-              <p class="menu-card__name">Classic Blubber Burger</p>
-              <p class="menu-card__desc">Juicy beef patty, special arctic sauce, lettuce, pickles & brioche bun.</p>
-              <div class="menu-card__footer">
-                <span class="menu-card__price">₱199</span>
-                <div class="qty-row">
-                  <button class="qty-btn" data-action="minus">−</button>
-                  <span class="qty-val">1</span>
-                  <button class="qty-btn" data-action="plus">+</button>
-                  <button class="add-btn" aria-label="Add to cart">
-                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2 -->
-          <div class="menu-card" data-id="bb-double" data-name="Double Seal Stack"
-               data-price="279" data-cat="burgers">
-            <div class="menu-card__img">
-              🍔
-              <span class="menu-card__badge">New</span>
-            </div>
-            <div class="menu-card__body">
-              <p class="menu-card__name">Double Seal Stack</p>
-              <p class="menu-card__desc">Two smashed patties, melted cheese, caramelised onions & smoky aioli.</p>
-              <div class="menu-card__footer">
-                <span class="menu-card__price">₱279</span>
-                <div class="qty-row">
-                  <button class="qty-btn" data-action="minus">−</button>
-                  <span class="qty-val">1</span>
-                  <button class="qty-btn" data-action="plus">+</button>
-                  <button class="add-btn" aria-label="Add to cart">
-                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3 -->
-          <div class="menu-card" data-id="bb-crispy" data-name="Icy Crispy Chicken"
-               data-price="219" data-cat="burgers">
-            <div class="menu-card__img">🍗</div>
-            <div class="menu-card__body">
-              <p class="menu-card__name">Icy Crispy Chicken</p>
-              <p class="menu-card__desc">Buttermilk fried chicken fillet, coleslaw & honey-mustard drizzle.</p>
-              <div class="menu-card__footer">
-                <span class="menu-card__price">₱219</span>
-                <div class="qty-row">
-                  <button class="qty-btn" data-action="minus">−</button>
-                  <span class="qty-val">1</span>
-                  <button class="qty-btn" data-action="plus">+</button>
-                  <button class="add-btn" aria-label="Add to cart">
-                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /burgers grid -->
-
-        <!-- ── Sides ───────────────────────────────────────── -->
-        <div id="cat-sides" class="menu-section__label">
-          <h3>🍟 Sides</h3>
-          <div class="menu-section__divider"></div>
-        </div>
-
-        <div class="menu-grid" data-cat="sides">
-
-          <!-- 4 -->
-          <div class="menu-card" data-id="bb-fries" data-name="Floe Fries"
-               data-price="89" data-cat="sides">
-            <div class="menu-card__img">🍟</div>
-            <div class="menu-card__body">
-              <p class="menu-card__name">Floe Fries</p>
-              <p class="menu-card__desc">Thick-cut fries seasoned with sea salt & seaweed flakes.</p>
-              <div class="menu-card__footer">
-                <span class="menu-card__price">₱89</span>
-                <div class="qty-row">
-                  <button class="qty-btn" data-action="minus">−</button>
-                  <span class="qty-val">1</span>
-                  <button class="qty-btn" data-action="plus">+</button>
-                  <button class="add-btn" aria-label="Add to cart">
-                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5 -->
-          <div class="menu-card" data-id="bb-rings" data-name="Blubber Rings"
-               data-price="109" data-cat="sides">
-            <div class="menu-card__img">🧅
-              <span class="menu-card__badge">Limited</span>
-            </div>
-            <div class="menu-card__body">
-              <p class="menu-card__name">Blubber Rings</p>
-              <p class="menu-card__desc">Golden beer-battered onion rings with comeback dipping sauce.</p>
-              <div class="menu-card__footer">
-                <span class="menu-card__price">₱109</span>
-                <div class="qty-row">
-                  <button class="qty-btn" data-action="minus">−</button>
-                  <span class="qty-val">1</span>
-                  <button class="qty-btn" data-action="plus">+</button>
-                  <button class="add-btn" aria-label="Add to cart">
-                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /sides grid -->
-
-        <!-- ── Drinks ──────────────────────────────────────── -->
-        <div id="cat-drinks" class="menu-section__label">
-          <h3>🥤 Drinks</h3>
-          <div class="menu-section__divider"></div>
-        </div>
-
-        <div class="menu-grid" data-cat="drinks">
-
-          <!-- 6 -->
-          <div class="menu-card" data-id="bb-shake" data-name="Arctic Blue Shake"
-               data-price="139" data-cat="drinks">
-            <div class="menu-card__img">🥤
-              <span class="menu-card__badge">Fan fave</span>
-            </div>
-            <div class="menu-card__body">
-              <p class="menu-card__name">Arctic Blue Shake</p>
-              <p class="menu-card__desc">Blue butterfly-pea vanilla milkshake topped with whipped cream & sprinkles.</p>
-              <div class="menu-card__footer">
-                <span class="menu-card__price">₱139</span>
-                <div class="qty-row">
-                  <button class="qty-btn" data-action="minus">−</button>
-                  <span class="qty-val">1</span>
-                  <button class="qty-btn" data-action="plus">+</button>
-                  <button class="add-btn" aria-label="Add to cart">
-                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /drinks grid -->
-
-      </div><!-- /container -->
-    </main>
-
-    <!-- ── Sticky cart bar ──────────────────────────────────── -->
-    <div class="cart-bar" id="cart-bar">
-      <div class="container cart-bar__inner">
-        <div class="cart-bar__info">
-          <span class="cart-bar__count" id="cb-count">0 items</span>
-          <span class="cart-bar__total" id="cb-total">₱0.00</span>
-        </div>
-        <a href="../OrderSummaryPage/OrderSummaryPage.html" class="btn btn--primary">
-          View Order <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- ── Footer ───────────────────────────────────────────── -->
+    <!-- ═══════════════════════════ FOOTER ════════════════════════════ -->
     <footer class="footer">
-      <div class="container">
-        <span>© 2026 Blubber Burgers · Thick, juicy, arctic-fresh 🐾</span>
+      <div class="container footer__inner">
+        <span>© 2026 The Snowy Pup Bistro. All rights reserved.</span>
+        <span
+          >Made with
+          <i
+            data-lucide="heart"
+            style="
+              width: 13px;
+              height: 13px;
+              vertical-align: middle;
+              color: var(--sky);
+              display: inline-block;
+            "
+          ></i>
+          in the Arctic</span
+        >
       </div>
     </footer>
 
-    <!-- ── Scripts ──────────────────────────────────────────── -->
-    <script src="../../modules/cart.js"></script>
+    <!-- ═══════════════════════════ SCRIPTS ══════════════════════════ -->
     <script>
-      // ── Init Lucide ──────────────────────────────────────
-      document.addEventListener("DOMContentLoaded", () => {
-        lucide.createIcons();
-        renderCartBar();
+      lucide.createIcons();
 
-        // ── Category tab filtering ───────────────────────
-        const tabs = document.querySelectorAll(".tab[data-cat]");
-        tabs.forEach((tab) => {
-          tab.addEventListener("click", () => {
-            tabs.forEach((t) => t.classList.remove("active"));
-            tab.classList.add("active");
+      // ── State ──
+      const cart = {}; // { id: { name, price, qty } }
 
-            const cat = tab.dataset.cat;
-            const allLabels = document.querySelectorAll(".menu-section__label");
-            const allGrids  = document.querySelectorAll(".menu-grid[data-cat]");
+      // ── Qty controls ──
+      document.querySelectorAll(".menu-card").forEach((card) => {
+        const id = card.dataset.id;
+        const name = card.dataset.name;
+        const price = parseFloat(card.dataset.price);
+        const display = card.querySelector(".qty-display");
+        const minus = card.querySelector(".qty-btn--minus");
+        const plus = card.querySelector(".qty-btn--plus");
 
-            allLabels.forEach((el) => {
-              const gc = el.nextElementSibling?.dataset.cat;
-              el.style.display = (cat === "all" || gc === cat) ? "" : "none";
-            });
-            allGrids.forEach((el) => {
-              el.style.display = (cat === "all" || el.dataset.cat === cat) ? "" : "none";
-            });
-          });
+        function updateCard() {
+          const qty = cart[id] ? cart[id].qty : 0;
+          display.textContent = qty;
+          minus.style.opacity = qty === 0 ? "0.35" : "1";
+        }
+
+        plus.addEventListener("click", () => {
+          if (!cart[id]) cart[id] = { name, price, qty: 0 };
+          cart[id].qty++;
+          updateCard();
+          updateCartBar();
         });
 
-        // ── Qty steppers ──────────────────────────────────
-        document.querySelectorAll(".menu-card").forEach((card) => {
-          const minusBtn = card.querySelector("[data-action='minus']");
-          const plusBtn  = card.querySelector("[data-action='plus']");
-          const qtyEl    = card.querySelector(".qty-val");
-          const addBtn   = card.querySelector(".add-btn");
-
-          let qty = 1;
-
-          minusBtn.addEventListener("click", () => {
-            if (qty > 1) { qty--; qtyEl.textContent = qty; }
-          });
-
-          plusBtn.addEventListener("click", () => {
-            qty++;
-            qtyEl.textContent = qty;
-          });
-
-          addBtn.addEventListener("click", () => {
-            addItem({
-              id:    card.dataset.id,
-              name:  card.dataset.name,
-              price: parseFloat(card.dataset.price),
-              qty,
-            });
-
-            // visual feedback
-            addBtn.innerHTML = '<i data-lucide="check" style="width:15px;height:15px;"></i>';
-            addBtn.classList.add("added");
-            lucide.createIcons();
-
-            setTimeout(() => {
-              addBtn.innerHTML = '<i data-lucide="plus" style="width:15px;height:15px;"></i>';
-              addBtn.classList.remove("added");
-              lucide.createIcons();
-              qty = 1;
-              qtyEl.textContent = qty;
-            }, 1100);
-
-            renderCartBar();
-          });
+        minus.addEventListener("click", () => {
+          if (!cart[id] || cart[id].qty === 0) return;
+          cart[id].qty--;
+          if (cart[id].qty === 0) delete cart[id];
+          updateCard();
+          updateCartBar();
         });
 
-        // ── Nav cart → summary ────────────────────────────
-        document.getElementById("nav-cart-btn").addEventListener("click", () => {
-          window.location.href = "../OrderSummaryPage/OrderSummaryPage.html";
-        });
+        updateCard();
       });
 
-      function renderCartBar() {
-        const cart  = loadCart();
-        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-        const count = cart.reduce((s, c) => s + c.qty, 0);
-        const bar   = document.getElementById("cart-bar");
+      // ── Cart bar ──
+      function updateCartBar() {
+        const ids = Object.keys(cart);
+        const totalQty = ids.reduce((s, k) => s + cart[k].qty, 0);
+        const totalPrice = ids.reduce(
+          (s, k) => s + cart[k].qty * cart[k].price,
+          0,
+        );
 
-        document.getElementById("nav-cart-count").textContent = count;
+        const bar = document.getElementById("cartBar");
+        bar.style.display = totalQty > 0 ? "block" : "none";
 
-        if (count === 0) {
-          bar.classList.remove("visible");
+        document.getElementById("cartCount").textContent =
+          `${totalQty} item${totalQty !== 1 ? "s" : ""}`;
+        document.getElementById("cartTotal").textContent =
+          `$${totalPrice.toFixed(2)}`;
+      }
+
+      // ── Proceed ──
+      document.getElementById("proceedBtn").addEventListener("click", () => {
+        const name = document.getElementById("customerName").value.trim();
+        if (!name) {
+          document.getElementById("customerName").focus();
+          document.getElementById("customerName").style.borderColor = "#e07070";
           return;
         }
 
-        bar.classList.add("visible");
-        document.getElementById("cb-count").textContent = `${count} item${count !== 1 ? "s" : ""}`;
-        document.getElementById("cb-total").textContent = peso(total);
-      }
+        const ids = Object.keys(cart);
+        if (ids.length === 0) return;
+
+        // Persist to sessionStorage for OrderSummaryPage
+        const orderData = {
+          customerName: name,
+          items: ids.map((k) => ({
+            id: k,
+            name: cart[k].name,
+            price: cart[k].price,
+            qty: cart[k].qty,
+          })),
+          timestamp: new Date().toISOString(),
+        };
+        sessionStorage.setItem("snowyPupOrder", JSON.stringify(orderData));
+        window.location.href = "../OrderSummaryPage/OrderSummaryPage.html";
+      });
     </script>
   </body>
-</html> 
+</html>
