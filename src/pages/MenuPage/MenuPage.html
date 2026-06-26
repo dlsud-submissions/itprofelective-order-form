@@ -3,7 +3,362 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Menu</title>
+    <title>Menu — Blubber Burgers</title>
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./MenuPage.module.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   </head>
-  <body></body>
-</html>
+  <body>
+
+    <!-- ── Navbar ─────────────────────────────────────────── -->
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a href="./MenuPage.html" class="navbar__logo">
+          🫧 Blubber<span>Burgers</span>
+        </a>
+        <span class="navbar__tagline">Thick, juicy, arctic-fresh</span>
+        <button class="btn btn--outline" id="nav-cart-btn"
+          style="padding:0.5rem 1.1rem; font-size:0.85rem;">
+          <i data-lucide="shopping-cart" style="width:15px;height:15px;"></i>
+          Cart (<span id="nav-cart-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Step bar ───────────────────────────────────────── -->
+    <div class="step-bar">
+      <div class="container step-bar__inner">
+        <div class="step active">
+          <div class="step__num">1</div>
+          <span>Menu</span>
+        </div>
+        <div class="step__divider"></div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <span>Order Summary</span>
+        </div>
+        <div class="step__divider"></div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <span>Receipt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Hero ───────────────────────────────────────────── -->
+    <section class="menu-hero">
+      <div class="container">
+        <span class="section-label" style="background:rgba(184,220,232,0.15);color:var(--sky);">
+          Order Fresh
+        </span>
+        <h1>Build your <em>perfect</em> order</h1>
+        <p>Arctic-inspired burgers, shakes & sides — delivered with love 🐾</p>
+      </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider" style="background:var(--deep);">
+      <svg viewBox="0 0 1440 55" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,55 L0,55 Z" fill="var(--ice)" />
+      </svg>
+    </div>
+
+    <!-- ── Menu ───────────────────────────────────────────── -->
+    <main class="menu-section">
+      <div class="container">
+
+        <!-- Category tabs -->
+        <div class="category-tabs">
+          <button class="tab active" data-cat="all">All</button>
+          <button class="tab" data-cat="burgers">Burgers</button>
+          <button class="tab" data-cat="sides">Sides</button>
+          <button class="tab" data-cat="drinks">Drinks</button>
+        </div>
+
+        <!-- ── Burgers ─────────────────────────────────────── -->
+        <div id="cat-burgers" class="menu-section__label" style="margin-top:2rem;">
+          <h3>🍔 Burgers</h3>
+          <div class="menu-section__divider"></div>
+        </div>
+
+        <div class="menu-grid" data-cat="burgers">
+
+          <!-- 1 -->
+          <div class="menu-card" data-id="bb-classic" data-name="Classic Blubber Burger"
+               data-price="199" data-cat="burgers">
+            <div class="menu-card__img">
+              🍔
+              <span class="menu-card__badge">Bestseller</span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Classic Blubber Burger</p>
+              <p class="menu-card__desc">Juicy beef patty, special arctic sauce, lettuce, pickles & brioche bun.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₱199</span>
+                <div class="qty-row">
+                  <button class="qty-btn" data-action="minus">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus">+</button>
+                  <button class="add-btn" aria-label="Add to cart">
+                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="menu-card" data-id="bb-double" data-name="Double Seal Stack"
+               data-price="279" data-cat="burgers">
+            <div class="menu-card__img">
+              🍔
+              <span class="menu-card__badge">New</span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Double Seal Stack</p>
+              <p class="menu-card__desc">Two smashed patties, melted cheese, caramelised onions & smoky aioli.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₱279</span>
+                <div class="qty-row">
+                  <button class="qty-btn" data-action="minus">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus">+</button>
+                  <button class="add-btn" aria-label="Add to cart">
+                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="menu-card" data-id="bb-crispy" data-name="Icy Crispy Chicken"
+               data-price="219" data-cat="burgers">
+            <div class="menu-card__img">🍗</div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Icy Crispy Chicken</p>
+              <p class="menu-card__desc">Buttermilk fried chicken fillet, coleslaw & honey-mustard drizzle.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₱219</span>
+                <div class="qty-row">
+                  <button class="qty-btn" data-action="minus">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus">+</button>
+                  <button class="add-btn" aria-label="Add to cart">
+                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /burgers grid -->
+
+        <!-- ── Sides ───────────────────────────────────────── -->
+        <div id="cat-sides" class="menu-section__label">
+          <h3>🍟 Sides</h3>
+          <div class="menu-section__divider"></div>
+        </div>
+
+        <div class="menu-grid" data-cat="sides">
+
+          <!-- 4 -->
+          <div class="menu-card" data-id="bb-fries" data-name="Floe Fries"
+               data-price="89" data-cat="sides">
+            <div class="menu-card__img">🍟</div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Floe Fries</p>
+              <p class="menu-card__desc">Thick-cut fries seasoned with sea salt & seaweed flakes.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₱89</span>
+                <div class="qty-row">
+                  <button class="qty-btn" data-action="minus">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus">+</button>
+                  <button class="add-btn" aria-label="Add to cart">
+                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 -->
+          <div class="menu-card" data-id="bb-rings" data-name="Blubber Rings"
+               data-price="109" data-cat="sides">
+            <div class="menu-card__img">🧅
+              <span class="menu-card__badge">Limited</span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Blubber Rings</p>
+              <p class="menu-card__desc">Golden beer-battered onion rings with comeback dipping sauce.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₱109</span>
+                <div class="qty-row">
+                  <button class="qty-btn" data-action="minus">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus">+</button>
+                  <button class="add-btn" aria-label="Add to cart">
+                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /sides grid -->
+
+        <!-- ── Drinks ──────────────────────────────────────── -->
+        <div id="cat-drinks" class="menu-section__label">
+          <h3>🥤 Drinks</h3>
+          <div class="menu-section__divider"></div>
+        </div>
+
+        <div class="menu-grid" data-cat="drinks">
+
+          <!-- 6 -->
+          <div class="menu-card" data-id="bb-shake" data-name="Arctic Blue Shake"
+               data-price="139" data-cat="drinks">
+            <div class="menu-card__img">🥤
+              <span class="menu-card__badge">Fan fave</span>
+            </div>
+            <div class="menu-card__body">
+              <p class="menu-card__name">Arctic Blue Shake</p>
+              <p class="menu-card__desc">Blue butterfly-pea vanilla milkshake topped with whipped cream & sprinkles.</p>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">₱139</span>
+                <div class="qty-row">
+                  <button class="qty-btn" data-action="minus">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-action="plus">+</button>
+                  <button class="add-btn" aria-label="Add to cart">
+                    <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /drinks grid -->
+
+      </div><!-- /container -->
+    </main>
+
+    <!-- ── Sticky cart bar ──────────────────────────────────── -->
+    <div class="cart-bar" id="cart-bar">
+      <div class="container cart-bar__inner">
+        <div class="cart-bar__info">
+          <span class="cart-bar__count" id="cb-count">0 items</span>
+          <span class="cart-bar__total" id="cb-total">₱0.00</span>
+        </div>
+        <a href="../OrderSummaryPage/OrderSummaryPage.html" class="btn btn--primary">
+          View Order <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- ── Footer ───────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="container">
+        <span>© 2026 Blubber Burgers · Thick, juicy, arctic-fresh 🐾</span>
+      </div>
+    </footer>
+
+    <!-- ── Scripts ──────────────────────────────────────────── -->
+    <script src="../../modules/cart.js"></script>
+    <script>
+      // ── Init Lucide ──────────────────────────────────────
+      document.addEventListener("DOMContentLoaded", () => {
+        lucide.createIcons();
+        renderCartBar();
+
+        // ── Category tab filtering ───────────────────────
+        const tabs = document.querySelectorAll(".tab[data-cat]");
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+
+            const cat = tab.dataset.cat;
+            const allLabels = document.querySelectorAll(".menu-section__label");
+            const allGrids  = document.querySelectorAll(".menu-grid[data-cat]");
+
+            allLabels.forEach((el) => {
+              const gc = el.nextElementSibling?.dataset.cat;
+              el.style.display = (cat === "all" || gc === cat) ? "" : "none";
+            });
+            allGrids.forEach((el) => {
+              el.style.display = (cat === "all" || el.dataset.cat === cat) ? "" : "none";
+            });
+          });
+        });
+
+        // ── Qty steppers ──────────────────────────────────
+        document.querySelectorAll(".menu-card").forEach((card) => {
+          const minusBtn = card.querySelector("[data-action='minus']");
+          const plusBtn  = card.querySelector("[data-action='plus']");
+          const qtyEl    = card.querySelector(".qty-val");
+          const addBtn   = card.querySelector(".add-btn");
+
+          let qty = 1;
+
+          minusBtn.addEventListener("click", () => {
+            if (qty > 1) { qty--; qtyEl.textContent = qty; }
+          });
+
+          plusBtn.addEventListener("click", () => {
+            qty++;
+            qtyEl.textContent = qty;
+          });
+
+          addBtn.addEventListener("click", () => {
+            addItem({
+              id:    card.dataset.id,
+              name:  card.dataset.name,
+              price: parseFloat(card.dataset.price),
+              qty,
+            });
+
+            // visual feedback
+            addBtn.innerHTML = '<i data-lucide="check" style="width:15px;height:15px;"></i>';
+            addBtn.classList.add("added");
+            lucide.createIcons();
+
+            setTimeout(() => {
+              addBtn.innerHTML = '<i data-lucide="plus" style="width:15px;height:15px;"></i>';
+              addBtn.classList.remove("added");
+              lucide.createIcons();
+              qty = 1;
+              qtyEl.textContent = qty;
+            }, 1100);
+
+            renderCartBar();
+          });
+        });
+
+        // ── Nav cart → summary ────────────────────────────
+        document.getElementById("nav-cart-btn").addEventListener("click", () => {
+          window.location.href = "../OrderSummaryPage/OrderSummaryPage.html";
+        });
+      });
+
+      function renderCartBar() {
+        const cart  = loadCart();
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        const count = cart.reduce((s, c) => s + c.qty, 0);
+        const bar   = document.getElementById("cart-bar");
+
+        document.getElementById("nav-cart-count").textContent = count;
+
+        if (count === 0) {
+          bar.classList.remove("visible");
+          return;
+        }
+
+        bar.classList.add("visible");
+        document.getElementById("cb-count").textContent = `${count} item${count !== 1 ? "s" : ""}`;
+        document.getElementById("cb-total").textContent = peso(total);
+      }
+    </script>
+  </body>
+</html> 

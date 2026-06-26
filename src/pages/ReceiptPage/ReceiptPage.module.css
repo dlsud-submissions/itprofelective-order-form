@@ -1,0 +1,199 @@
+/* ── ReceiptPage ──────────────────────────────────────────── */
+
+.receipt-wrap {
+  padding: 3rem 0 5rem;
+}
+
+/* Paper card */
+.receipt {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Header band */
+.receipt__header {
+  background: var(--deep);
+  color: var(--white);
+  padding: 2rem 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+}
+.receipt__header::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: -14px;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: var(--white);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.receipt__brand {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+.receipt__brand span {
+  color: var(--sky);
+}
+
+.receipt__tagline {
+  font-size: 0.78rem;
+  opacity: 0.55;
+  margin-top: 0.15rem;
+}
+
+.receipt__order-num {
+  display: inline-block;
+  background: rgba(184, 220, 232, 0.2);
+  border: 1px solid rgba(184, 220, 232, 0.3);
+  border-radius: 50px;
+  padding: 0.3rem 0.9rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-top: 0.85rem;
+  color: var(--sky);
+  letter-spacing: 0.06em;
+}
+
+/* Body */
+.receipt__body {
+  padding: 2.25rem 2rem 1.5rem;
+}
+
+.receipt__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  opacity: 0.5;
+  margin-bottom: 1.5rem;
+}
+
+/* Dashed separator */
+.receipt__dash {
+  border: none;
+  border-top: 2px dashed var(--sky);
+  margin: 1.1rem 0;
+  opacity: 0.5;
+}
+
+/* Line items */
+.receipt__items {
+  margin-bottom: 0.5rem;
+}
+
+.receipt__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+  color: var(--deep);
+  gap: 0.5rem;
+}
+
+.receipt__item-name {
+  flex: 1;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+}
+
+.receipt__item-qty {
+  font-size: 0.78rem;
+  opacity: 0.5;
+  min-width: 36px;
+  text-align: center;
+}
+
+.receipt__item-price {
+  min-width: 80px;
+  text-align: right;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+}
+
+/* Totals */
+.receipt__totals {
+  margin-top: 0.25rem;
+}
+
+.receipt__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-size: 0.88rem;
+  color: var(--deep);
+}
+
+.receipt__row--vat {
+  opacity: 0.5;
+  font-size: 0.82rem;
+}
+
+.receipt__row--total {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: var(--ocean);
+  padding-top: 0.6rem;
+}
+
+/* Note */
+.receipt__note {
+  background: var(--ice);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  opacity: 0.7;
+  margin-top: 0.5rem;
+  display: none;
+}
+.receipt__note strong {
+  font-family: "Nunito", sans-serif;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* Footer band */
+.receipt__footer {
+  background: var(--cream);
+  padding: 1.25rem 2rem;
+  text-align: center;
+  font-size: 0.78rem;
+  opacity: 0.6;
+  border-top: 1px solid var(--sky);
+}
+
+/* Action bar */
+.receipt-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Print styles ──────────────────────────────────────────── */
+@media print {
+  .receipt-actions {
+    display: none;
+  }
+
+  .receipt {
+    box-shadow: none;
+    border-radius: 0;
+    max-width: 100%;
+  }
+
+  body {
+    background: white;
+  }
+}

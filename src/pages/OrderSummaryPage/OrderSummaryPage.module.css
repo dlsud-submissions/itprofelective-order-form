@@ -1,0 +1,247 @@
+/* ── OrderSummaryPage ─────────────────────────────────────── */
+
+.summary-hero {
+  background: var(--cream);
+  border-bottom: 1px solid var(--sky);
+  padding: 2.5rem 0 1.5rem;
+}
+.summary-hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+.summary-hero p {
+  opacity: 0.6;
+  margin-top: 0.4rem;
+}
+
+.summary-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2rem;
+  padding: 2.5rem 0 4rem;
+  align-items: start;
+}
+
+/* Cart item list */
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cart-item {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.cart-item__emoji {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+  width: 52px;
+  text-align: center;
+}
+
+.cart-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item__name {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item__unit {
+  font-size: 0.78rem;
+  color: var(--deep);
+  opacity: 0.5;
+  margin-top: 0.1rem;
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--frost);
+  color: var(--deep);
+  font-size: 1.1rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  line-height: 1;
+}
+.qty-btn:hover {
+  background: var(--sky);
+}
+
+.qty-val {
+  width: 28px;
+  text-align: center;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.cart-item__subtotal {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--ocean);
+  min-width: 72px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.remove-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--deep);
+  opacity: 0.35;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.15s,
+    color 0.15s;
+  flex-shrink: 0;
+}
+.remove-btn:hover {
+  opacity: 1;
+  color: var(--danger);
+}
+
+/* Empty cart */
+.empty-cart {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.empty-cart p {
+  opacity: 0.5;
+  margin-top: 0.5rem;
+}
+
+/* Order note */
+.order-note {
+  margin-top: 1.25rem;
+}
+.order-note label {
+  display: block;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: var(--deep);
+  opacity: 0.7;
+}
+.order-note textarea {
+  width: 100%;
+  border: 2px solid var(--sky);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-family: "Lato", sans-serif;
+  font-size: 0.9rem;
+  color: var(--deep);
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+  transition: border-color 0.15s;
+  background: var(--white);
+}
+.order-note textarea:focus {
+  border-color: var(--ocean);
+}
+
+/* Order sidebar */
+.order-sidebar {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 80px;
+}
+
+.order-sidebar h3 {
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--sky);
+}
+
+.totals-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.totals-table tr td {
+  padding: 0.45rem 0;
+  font-size: 0.9rem;
+  color: var(--deep);
+}
+.totals-table tr td:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+.totals-table .vat-row td {
+  opacity: 0.55;
+  font-size: 0.83rem;
+}
+.totals-table .total-row td {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: var(--ocean);
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--sky);
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 800px) {
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+  .order-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 500px) {
+  .cart-item {
+    flex-wrap: wrap;
+  }
+  .cart-item__subtotal {
+    min-width: auto;
+  }
+}

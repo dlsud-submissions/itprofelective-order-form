@@ -3,7 +3,235 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Order Summary</title>
+    <title>Order Summary — Blubber Burgers</title>
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./OrderSummaryPage.module.css" />
+    <script
+      src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+      defer
+    ></script>
   </head>
-  <body></body>
+  <body>
+    <!-- ── Navbar ─────────────────────────────────────────── -->
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a href="../MenuPage/MenuPage.html" class="navbar__logo">
+          🫧 Blubber<span>Burgers</span>
+        </a>
+        <span class="navbar__tagline">Thick, juicy, arctic-fresh</span>
+        <a
+          href="../MenuPage/MenuPage.html"
+          class="btn btn--outline"
+          style="padding: 0.5rem 1.1rem; font-size: 0.85rem"
+        >
+          <i data-lucide="arrow-left" style="width: 15px; height: 15px"></i>
+          Back to Menu
+        </a>
+      </div>
+    </header>
+
+    <!-- ── Step bar ───────────────────────────────────────── -->
+    <div class="step-bar">
+      <div class="container step-bar__inner">
+        <div class="step done">
+          <div class="step__num">✓</div>
+          <span>Menu</span>
+        </div>
+        <div class="step__divider"></div>
+        <div class="step active">
+          <div class="step__num">2</div>
+          <span>Order Summary</span>
+        </div>
+        <div class="step__divider"></div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <span>Receipt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Hero ───────────────────────────────────────────── -->
+    <div class="summary-hero">
+      <div class="container">
+        <span class="section-label">Review your order</span>
+        <h1>Order Summary</h1>
+        <p>Make sure everything looks right before you check out.</p>
+      </div>
+    </div>
+
+    <!-- ── Layout ─────────────────────────────────────────── -->
+    <main>
+      <div class="container summary-layout">
+        <!-- Left: item list -->
+        <section>
+          <div class="cart-list" id="cart-list">
+            <!-- populated by JS -->
+          </div>
+
+          <!-- Note -->
+          <div class="order-note" id="note-wrap" style="display: none">
+            <label for="order-note">Special instructions (optional)</label>
+            <textarea
+              id="order-note"
+              placeholder="e.g. No onions, extra sauce…"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Right: totals -->
+        <aside class="order-sidebar" id="order-sidebar">
+          <h3>🧾 Price Breakdown</h3>
+          <table class="totals-table">
+            <tr>
+              <td>Subtotal</td>
+              <td id="t-subtotal">₱0.00</td>
+            </tr>
+            <tr class="vat-row">
+              <td>VAT (12%)</td>
+              <td id="t-vat">₱0.00</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total</td>
+              <td id="t-total">₱0.00</td>
+            </tr>
+          </table>
+
+          <div class="sidebar-actions">
+            <button class="btn btn--primary btn--full" id="place-order-btn">
+              Place Order
+              <i data-lucide="receipt" style="width: 15px; height: 15px"></i>
+            </button>
+            <button class="btn btn--ghost btn--full" id="clear-cart-btn">
+              <i data-lucide="trash-2" style="width: 14px; height: 14px"></i>
+              Clear Cart
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ── Footer ───────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="container">
+        <span>© 2026 Blubber Burgers · Thick, juicy, arctic-fresh 🐾</span>
+      </div>
+    </footer>
+
+    <!-- ── Scripts ──────────────────────────────────────────── -->
+    <script src="../../modules/cart.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        lucide.createIcons();
+        renderSummary();
+
+        document
+          .getElementById("place-order-btn")
+          .addEventListener("click", () => {
+            const cart = loadCart();
+            if (cart.length === 0) {
+              alert("Your cart is empty! Go add some items first.");
+              return;
+            }
+            // save note
+            const note = document.getElementById("order-note").value.trim();
+            sessionStorage.setItem("bb_note", note);
+            window.location.href = "../ReceiptPage/ReceiptPage.html";
+          });
+
+        document
+          .getElementById("clear-cart-btn")
+          .addEventListener("click", () => {
+            if (confirm("Clear all items from your cart?")) {
+              clearCart();
+              renderSummary();
+            }
+          });
+      });
+
+      function renderSummary() {
+        const cart = loadCart();
+        const list = document.getElementById("cart-list");
+        const note = document.getElementById("note-wrap");
+        list.innerHTML = "";
+
+        if (cart.length === 0) {
+          list.innerHTML = `
+            <div class="empty-cart">
+              <div style="font-size:3.5rem;">🛒</div>
+              <h3 style="margin-top:0.75rem;">Your cart is empty</h3>
+              <p>Head back to the menu and add some items!</p>
+              <a href="../MenuPage/MenuPage.html" class="btn btn--primary"
+                 style="margin-top:1.25rem;">
+                Browse Menu
+              </a>
+            </div>`;
+          note.style.display = "none";
+          updateTotals({ subtotal: 0, vat: 0, total: 0 });
+          return;
+        }
+
+        note.style.display = "";
+
+        // Emoji map (fallback for items without images)
+        const emojiMap = {
+          "bb-classic": "🍔",
+          "bb-double": "🍔",
+          "bb-crispy": "🍗",
+          "bb-fries": "🍟",
+          "bb-rings": "🧅",
+          "bb-shake": "🥤",
+        };
+
+        cart.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.dataset.id = item.id;
+          div.innerHTML = `
+            <div class="cart-item__emoji">${emojiMap[item.id] ?? "🍽️"}</div>
+            <div class="cart-item__info">
+              <div class="cart-item__name">${item.name}</div>
+              <div class="cart-item__unit">₱${item.price.toFixed(2)} each</div>
+            </div>
+            <div class="cart-item__controls">
+              <button class="qty-btn" data-action="minus">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="qty-btn" data-action="plus">+</button>
+            </div>
+            <div class="cart-item__subtotal">${peso(item.price * item.qty)}</div>
+            <button class="remove-btn" aria-label="Remove item">
+              <i data-lucide="x" style="width:14px;height:14px;"></i>
+            </button>`;
+
+          // Qty controls
+          div
+            .querySelector("[data-action='minus']")
+            .addEventListener("click", () => {
+              updateQty(item.id, item.qty - 1);
+              renderSummary();
+            });
+          div
+            .querySelector("[data-action='plus']")
+            .addEventListener("click", () => {
+              updateQty(item.id, item.qty + 1);
+              renderSummary();
+            });
+          div.querySelector(".remove-btn").addEventListener("click", () => {
+            updateQty(item.id, 0);
+            renderSummary();
+          });
+
+          list.appendChild(div);
+        });
+
+        lucide.createIcons();
+        updateTotals(calcTotals(cart));
+      }
+
+      function updateTotals({ subtotal, vat, total }) {
+        document.getElementById("t-subtotal").textContent = peso(subtotal);
+        document.getElementById("t-vat").textContent = peso(vat);
+        document.getElementById("t-total").textContent = peso(total);
+      }
+    </script>
+  </body>
 </html>

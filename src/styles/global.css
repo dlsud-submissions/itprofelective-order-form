@@ -1,0 +1,286 @@
+/* ============================================================
+   BLUBBER BURGERS — Order Form
+   Theme adapted from Sealsie Arctic Pastel palette
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap");
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ice: #e8f4f8;
+  --frost: #d0eaf3;
+  --sky: #b8dce8;
+  --ocean: #7bafc4;
+  --deep: #2c4a5a;
+  --cream: #faf3ec;
+  --pup: #f5e6d3;
+  --white: #ffffff;
+  --danger: #e05c5c;
+
+  --shadow: 0 4px 20px rgba(44, 74, 90, 0.1);
+  --shadow-md: 0 8px 32px rgba(44, 74, 90, 0.14);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Lato", sans-serif;
+  background: var(--ice);
+  color: var(--deep);
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+.container {
+  width: min(1100px, 94%);
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.8rem;
+  border-radius: 50px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--ocean);
+  color: var(--white);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--ocean);
+  border: 2.5px solid var(--ocean);
+}
+.btn--danger {
+  background: var(--danger);
+  color: var(--white);
+}
+.btn--ghost {
+  background: var(--frost);
+  color: var(--deep);
+}
+.btn--full {
+  width: 100%;
+  justify-content: center;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean);
+  background: var(--frost);
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  margin-bottom: 0.8rem;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(232, 244, 248, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sky);
+  padding: 0.85rem 0;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--deep);
+}
+.navbar__logo span {
+  color: var(--ocean);
+}
+
+.navbar__tagline {
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.55;
+  font-family: "Lato", sans-serif;
+}
+
+/* ── Wave Divider ─────────────────────────────────────────── */
+.wave-divider {
+  line-height: 0;
+  overflow: hidden;
+}
+.wave-divider svg {
+  width: 100%;
+  display: block;
+}
+
+/* ── Page Step Indicator ──────────────────────────────────── */
+.step-bar {
+  background: var(--cream);
+  border-bottom: 1px solid var(--sky);
+  padding: 0.7rem 0;
+}
+
+.step-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--deep);
+  opacity: 0.4;
+}
+
+.step.active {
+  opacity: 1;
+  color: var(--ocean);
+}
+.step.done {
+  opacity: 0.7;
+}
+
+.step__num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--frost);
+  border: 2px solid var(--sky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.step.active .step__num {
+  background: var(--ocean);
+  border-color: var(--ocean);
+  color: var(--white);
+}
+
+.step.done .step__num {
+  background: var(--frost);
+  border-color: var(--ocean);
+  color: var(--ocean);
+}
+
+.step__divider {
+  width: 40px;
+  height: 2px;
+  background: var(--sky);
+  opacity: 0.5;
+  margin: 0 0.4rem;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.footer {
+  background: var(--deep);
+  color: var(--white);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.82rem;
+  opacity: 0.9;
+  margin-top: auto;
+}
+
+.footer span {
+  opacity: 0.5;
+}
+
+/* ── Print Resets ─────────────────────────────────────────── */
+@media print {
+  .navbar,
+  .step-bar,
+  .footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
