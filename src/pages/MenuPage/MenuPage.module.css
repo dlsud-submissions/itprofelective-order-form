@@ -1,0 +1,237 @@
+/* ── MenuPage ─────────────────────────────────────────────── */
+
+/* Customer info strip */
+.customer-strip {
+  background: var(--cream);
+  border: 1.5px solid var(--sky);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.customer-strip label {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--deep);
+  white-space: nowrap;
+}
+
+.customer-strip input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.6rem 1rem;
+  border-radius: 50px;
+  border: 2px solid var(--sky);
+  background: var(--white);
+  font-family: "Lato", sans-serif;
+  font-size: 0.95rem;
+  color: var(--deep);
+  outline: none;
+  transition: border-color 0.16s;
+}
+
+.customer-strip input:focus {
+  border-color: var(--ocean);
+}
+
+/* Menu grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Category section */
+.menu-category-label {
+  grid-column: 1 / -1;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean);
+  background: var(--frost);
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: -0.25rem;
+}
+
+/* Menu item card */
+.menu-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-card__img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--frost);
+  overflow: hidden;
+  position: relative;
+}
+
+.menu-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.menu-card:hover .menu-card__img img {
+  transform: scale(1.04);
+}
+
+.menu-card__body {
+  padding: 1.1rem 1.2rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card__name {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--deep);
+  margin-bottom: 0.3rem;
+}
+
+.menu-card__desc {
+  font-size: 0.82rem;
+  color: var(--deep);
+  opacity: 0.6;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.menu-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.menu-card__price {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: var(--ocean);
+}
+
+/* Qty controls */
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--sky);
+  background: var(--frost);
+  color: var(--ocean);
+  font-size: 1.1rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.qty-btn:hover {
+  background: var(--ocean);
+  border-color: var(--ocean);
+  color: var(--white);
+}
+
+.qty-display {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--deep);
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Cart summary bar */
+.cart-bar {
+  position: sticky;
+  bottom: 1.5rem;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.cart-bar__inner {
+  background: var(--deep);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 8px 40px rgba(44, 74, 90, 0.35);
+  pointer-events: all;
+  flex-wrap: wrap;
+}
+
+.cart-bar__info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart-bar__count {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.cart-bar__total {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--sky);
+}
+
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,307 @@
+/* ============================================================
+   THE SNOWY PUP BISTRO — Arctic-Themed Burger Joint
+   Palette: Arctic Pastel (adapted from Sealsie)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap");
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ice: #e8f4f8;
+  --frost: #d0eaf3;
+  --sky: #b8dce8;
+  --ocean: #7bafc4;
+  --deep: #2c4a5a;
+  --cream: #faf3ec;
+  --pup: #f5e6d3;
+  --white: #ffffff;
+  --shadow: 0 4px 20px rgba(44, 74, 90, 0.1);
+  --shadow-md: 0 8px 32px rgba(44, 74, 90, 0.14);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Lato", sans-serif;
+  background-color: var(--ice);
+  color: var(--deep);
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--ocean);
+  color: var(--white);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--ocean);
+  border: 2.5px solid var(--ocean);
+}
+.btn--danger {
+  background: #e07070;
+  color: var(--white);
+}
+
+.section-label {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean);
+  background: var(--frost);
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  margin-bottom: 0.8rem;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(232, 244, 248, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sky);
+  padding: 0.9rem 0;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.navbar__logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--frost);
+}
+
+.navbar__brand {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--deep);
+}
+
+.navbar__brand span {
+  color: var(--ocean);
+}
+
+/* ── Progress Steps ───────────────────────────────────────── */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.progress-step__circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--frost);
+  border: 2.5px solid var(--sky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--ocean);
+  transition: all 0.2s ease;
+}
+
+.progress-step.active .progress-step__circle {
+  background: var(--ocean);
+  border-color: var(--ocean);
+  color: var(--white);
+}
+
+.progress-step.done .progress-step__circle {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--deep);
+}
+
+.progress-step__label {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--deep);
+  opacity: 0.5;
+}
+
+.progress-step.active .progress-step__label {
+  opacity: 1;
+  color: var(--ocean);
+}
+.progress-step.done .progress-step__label {
+  opacity: 0.75;
+}
+
+.progress-connector {
+  width: 60px;
+  height: 2px;
+  background: var(--sky);
+  margin: 0 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Page layout ──────────────────────────────────────────── */
+.page-content {
+  padding: 2rem 0 4rem;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.page-header p {
+  color: var(--deep);
+  opacity: 0.65;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* ── Wave Divider ─────────────────────────────────────────── */
+.wave-divider {
+  line-height: 0;
+  overflow: hidden;
+}
+
+.wave-divider svg {
+  width: 100%;
+  display: block;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.footer {
+  background: var(--deep);
+  color: var(--white);
+  padding: 1.75rem 0;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.55;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .progress-connector {
+    width: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

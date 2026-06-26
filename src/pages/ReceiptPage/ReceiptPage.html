@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Receipt — The Snowy Pup Bistro</title>
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./ReceiptPage.module.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a href="../MenuPage/MenuPage.html" class="navbar__logo">
+          <img
+            src="../../assets/logo.png"
+            alt="The Snowy Pup Bistro logo"
+            class="navbar__logo-img"
+          />
+          <span class="navbar__brand">Snowy <span>Pup</span></span>
+        </a>
+        <div
+          style="
+            font-family: &quot;Nunito&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--ocean);
+          "
+        >
+          <i
+            data-lucide="map-pin"
+            style="
+              width: 14px;
+              height: 14px;
+              vertical-align: middle;
+              margin-right: 4px;
+            "
+          ></i>
+          Arctic Avenue, PH
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════ PROGRESS ══════════════════════════ -->
+    <div class="container">
+      <div class="progress-bar">
+        <div class="progress-step done">
+          <div class="progress-step__circle">
+            <i data-lucide="check" style="width: 15px; height: 15px"></i>
+          </div>
+          <span class="progress-step__label">Menu</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step done">
+          <div class="progress-step__circle">
+            <i data-lucide="check" style="width: 15px; height: 15px"></i>
+          </div>
+          <span class="progress-step__label">Summary</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step active">
+          <div class="progress-step__circle">3</div>
+          <span class="progress-step__label">Receipt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
+    <main class="page-content">
+      <div class="container">
+        <div class="receipt-wrap">
+          <!-- Success header -->
+          <div class="receipt-success">
+            <div class="receipt-success__icon">🐾</div>
+            <h2>Order placed!</h2>
+            <p>Thanks for dining with us. Your food is on its way.</p>
+          </div>
+
+          <!-- Receipt card -->
+          <div class="receipt-card">
+            <div class="receipt-card__header">
+              <span class="receipt-card__brand"
+                >Snowy <span>Pup</span> Bistro</span
+              >
+              <span class="receipt-card__order-no" id="receiptOrderNo"
+                >#SPB-000000</span
+              >
+            </div>
+
+            <!-- Customer info -->
+            <div class="receipt-info">
+              <div class="receipt-info__row">
+                <span class="receipt-info__label">Customer</span>
+                <span class="receipt-info__value" id="receiptName">—</span>
+              </div>
+              <div class="receipt-info__row">
+                <span class="receipt-info__label">Date &amp; Time</span>
+                <span class="receipt-info__value" id="receiptDate">—</span>
+              </div>
+            </div>
+
+            <!-- Items -->
+            <div class="receipt-items" id="receiptItems"></div>
+
+            <!-- Totals -->
+            <div class="receipt-totals">
+              <div class="receipt-total-row">
+                <span>Subtotal</span>
+                <span id="receiptSubtotal">$0.00</span>
+              </div>
+              <div class="receipt-total-row">
+                <span>Tax (8%)</span>
+                <span id="receiptTax">$0.00</span>
+              </div>
+              <div class="receipt-total-row receipt-total-row--grand">
+                <span>Total</span>
+                <span id="receiptTotal">$0.00</span>
+              </div>
+            </div>
+
+            <div class="receipt-card__footer">
+              Thank you for visiting The Snowy Pup Bistro 🐟 — come back soon!
+            </div>
+          </div>
+          <!-- /receipt-card -->
+
+          <!-- Actions -->
+          <div class="receipt-actions">
+            <button class="btn btn--outline" onclick="window.print()">
+              <i data-lucide="printer" style="width: 16px; height: 16px"></i>
+              Print Receipt
+            </button>
+            <a
+              href="../MenuPage/MenuPage.html"
+              class="btn btn--primary"
+              id="newOrderBtn"
+            >
+              <i data-lucide="refresh-cw" style="width: 16px; height: 16px"></i>
+              New Order
+            </a>
+          </div>
+        </div>
+        <!-- /receipt-wrap -->
+      </div>
+    </main>
+
+    <!-- Wave into footer -->
+    <div class="wave-divider" style="background: var(--ice); margin-top: 5rem">
+      <svg
+        viewBox="0 0 1440 50"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,25 C360,55 1080,0 1440,25 L1440,50 L0,50 Z"
+          fill="#2c4a5a"
+        />
+      </svg>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© 2026 The Snowy Pup Bistro. All rights reserved.</span>
+        <span
+          >Made with
+          <i
+            data-lucide="heart"
+            style="
+              width: 13px;
+              height: 13px;
+              vertical-align: middle;
+              color: var(--sky);
+              display: inline-block;
+            "
+          ></i>
+          in the Arctic</span
+        >
+      </div>
+    </footer>
+
+    <!-- Image map -->
+    <script>
+      const ITEM_IMAGES = {
+        fish: "../../assets/fish-and-chips.png",
+        chicken: "../../assets/chicken-tenders.png",
+        onion: "../../assets/onion-rings.png",
+        lemonade: "../../assets/blue-lemonade.png",
+        milkshake: "../../assets/milkshake.png",
+      };
+
+      lucide.createIcons();
+
+      const raw = sessionStorage.getItem("snowyPupOrder");
+      if (!raw) {
+        window.location.href = "../MenuPage/MenuPage.html";
+      }
+
+      const order = JSON.parse(raw);
+      const { customerName, items, timestamp, orderNo, subtotal, tax, total } =
+        order;
+
+      // ── Populate header info ──
+      document.getElementById("receiptOrderNo").textContent = "#" + orderNo;
+      document.getElementById("receiptName").textContent = customerName;
+      document.getElementById("receiptDate").textContent = new Date(
+        timestamp,
+      ).toLocaleString("en-PH", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
+
+      // ── Render items ──
+      const itemsContainer = document.getElementById("receiptItems");
+      items.forEach((item) => {
+        const imgSrc = ITEM_IMAGES[item.id] || "";
+        const imgEl = imgSrc
+          ? `<img src="${imgSrc}" alt="${item.name}" />`
+          : `<div style="width:100%;height:100%;background:var(--frost);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🍽️</div>`;
+
+        itemsContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="receipt-item">
+            <div class="receipt-item__img">${imgEl}</div>
+            <div class="receipt-item__name">
+              ${item.name}
+              <span class="receipt-item__qty"> ×${item.qty}</span>
+            </div>
+            <div class="receipt-item__price">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+        `,
+        );
+      });
+
+      // ── Totals ──
+      document.getElementById("receiptSubtotal").textContent =
+        `$${subtotal.toFixed(2)}`;
+      document.getElementById("receiptTax").textContent = `$${tax.toFixed(2)}`;
+      document.getElementById("receiptTotal").textContent =
+        `$${total.toFixed(2)}`;
+
+      // ── New order: clear sessionStorage ──
+      document.getElementById("newOrderBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("snowyPupOrder");
+      });
+    </script>
+  </body>
+</html>

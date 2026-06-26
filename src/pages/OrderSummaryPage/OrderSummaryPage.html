@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Summary — The Snowy Pup Bistro</title>
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="./OrderSummaryPage.module.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a href="../MenuPage/MenuPage.html" class="navbar__logo">
+          <img
+            src="../../assets/logo.png"
+            alt="The Snowy Pup Bistro logo"
+            class="navbar__logo-img"
+          />
+          <span class="navbar__brand">Snowy <span>Pup</span></span>
+        </a>
+        <div
+          style="
+            font-family: &quot;Nunito&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--ocean);
+          "
+        >
+          <i
+            data-lucide="map-pin"
+            style="
+              width: 14px;
+              height: 14px;
+              vertical-align: middle;
+              margin-right: 4px;
+            "
+          ></i>
+          Arctic Avenue, PH
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════ PROGRESS ══════════════════════════ -->
+    <div class="container">
+      <div class="progress-bar">
+        <div class="progress-step done">
+          <div class="progress-step__circle">
+            <i data-lucide="check" style="width: 15px; height: 15px"></i>
+          </div>
+          <span class="progress-step__label">Menu</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step active">
+          <div class="progress-step__circle">2</div>
+          <span class="progress-step__label">Summary</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step">
+          <div class="progress-step__circle">3</div>
+          <span class="progress-step__label">Receipt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
+    <main class="page-content">
+      <div class="container">
+        <div class="page-header">
+          <span class="section-label">Step 2 of 3</span>
+          <h1>Review your order</h1>
+          <p>Everything look good? Place the order when you're ready.</p>
+        </div>
+
+        <div class="summary-layout">
+          <!-- Left: order list -->
+          <div>
+            <div class="order-list">
+              <div class="order-list__header">
+                <h3>Your Items</h3>
+                <a
+                  href="../MenuPage/MenuPage.html"
+                  class="order-list__edit-link"
+                >
+                  <i
+                    data-lucide="pencil"
+                    style="
+                      width: 13px;
+                      height: 13px;
+                      vertical-align: middle;
+                      margin-right: 3px;
+                    "
+                  ></i>
+                  Edit order
+                </a>
+              </div>
+              <!-- Rows injected by JS -->
+              <div id="orderRows"></div>
+            </div>
+
+            <!-- Customer recap -->
+            <div class="customer-recap">
+              <h3>
+                <i
+                  data-lucide="user"
+                  style="
+                    width: 15px;
+                    height: 15px;
+                    vertical-align: middle;
+                    margin-right: 5px;
+                  "
+                ></i>
+                Customer Details
+              </h3>
+              <div class="customer-recap__row">
+                <span>Name</span>
+                <span id="recapName">—</span>
+              </div>
+              <div class="customer-recap__row">
+                <span>Date</span>
+                <span id="recapDate">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: bill card -->
+          <div class="bill-card">
+            <h3>
+              <i
+                data-lucide="receipt"
+                style="
+                  width: 16px;
+                  height: 16px;
+                  vertical-align: middle;
+                  margin-right: 5px;
+                "
+              ></i>
+              Bill
+            </h3>
+
+            <div id="billRows"></div>
+
+            <div class="bill-row" style="margin-top: 0.5rem">
+              <span>Subtotal</span>
+              <span id="billSubtotal">$0.00</span>
+            </div>
+            <div class="bill-row">
+              <span>Tax (8%)</span>
+              <span id="billTax">$0.00</span>
+            </div>
+            <div class="bill-row bill-row--total">
+              <span>Total</span>
+              <span id="billTotal">$0.00</span>
+            </div>
+
+            <button
+              class="btn btn--primary"
+              id="placeOrderBtn"
+              style="width: 100%; justify-content: center; padding: 0.8rem"
+            >
+              Place Order
+              <i
+                data-lucide="arrow-right"
+                style="width: 16px; height: 16px"
+              ></i>
+            </button>
+            <a
+              href="../MenuPage/MenuPage.html"
+              class="btn btn--outline"
+              style="
+                width: 100%;
+                justify-content: center;
+                padding: 0.7rem;
+                margin-top: 0.65rem;
+                font-size: 0.88rem;
+              "
+            >
+              <i
+                data-lucide="chevron-left"
+                style="width: 15px; height: 15px"
+              ></i>
+              Back to Menu
+            </a>
+          </div>
+        </div>
+        <!-- /summary-layout -->
+      </div>
+    </main>
+
+    <!-- Wave into footer -->
+    <div class="wave-divider" style="background: var(--ice); margin-top: 5rem">
+      <svg
+        viewBox="0 0 1440 50"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,25 C360,55 1080,0 1440,25 L1440,50 L0,50 Z"
+          fill="#2c4a5a"
+        />
+      </svg>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© 2026 The Snowy Pup Bistro. All rights reserved.</span>
+        <span
+          >Made with
+          <i
+            data-lucide="heart"
+            style="
+              width: 13px;
+              height: 13px;
+              vertical-align: middle;
+              color: var(--sky);
+              display: inline-block;
+            "
+          ></i>
+          in the Arctic</span
+        >
+      </div>
+    </footer>
+
+    <!-- Image map keyed by item id -->
+    <script>
+      const ITEM_IMAGES = {
+        fish: "../../assets/fish-and-chips.png",
+        chicken: "../../assets/chicken-tenders.png",
+        onion: "../../assets/onion-rings.png",
+        lemonade: "../../assets/blue-lemonade.png",
+        milkshake: "../../assets/milkshake.png",
+      };
+
+      lucide.createIcons();
+
+      // ── Load order from sessionStorage ──
+      const raw = sessionStorage.getItem("snowyPupOrder");
+      if (!raw) {
+        window.location.href = "../MenuPage/MenuPage.html";
+      }
+
+      const order = JSON.parse(raw);
+      const { customerName, items, timestamp } = order;
+
+      // ── Populate customer recap ──
+      document.getElementById("recapName").textContent = customerName;
+      document.getElementById("recapDate").textContent = new Date(
+        timestamp,
+      ).toLocaleString("en-PH", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
+
+      // ── Render order rows ──
+      const rowsContainer = document.getElementById("orderRows");
+      items.forEach((item) => {
+        const imgSrc = ITEM_IMAGES[item.id] || "";
+        const imgEl = imgSrc
+          ? `<img src="${imgSrc}" alt="${item.name}" />`
+          : `<div style="width:100%;height:100%;background:var(--frost);display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🍽️</div>`;
+
+        rowsContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="order-row">
+            <div class="order-row__img">${imgEl}</div>
+            <div class="order-row__info">
+              <p class="order-row__name">${item.name}</p>
+              <p class="order-row__qty">× ${item.qty}</p>
+            </div>
+            <div class="order-row__price">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+        `,
+        );
+      });
+
+      // ── Render bill rows ──
+      const billRowsContainer = document.getElementById("billRows");
+      items.forEach((item) => {
+        billRowsContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="bill-row">
+            <span>${item.name} ×${item.qty}</span>
+            <span>$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        `,
+        );
+      });
+
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const tax = subtotal * 0.08;
+      const total = subtotal + tax;
+
+      document.getElementById("billSubtotal").textContent =
+        `$${subtotal.toFixed(2)}`;
+      document.getElementById("billTax").textContent = `$${tax.toFixed(2)}`;
+      document.getElementById("billTotal").textContent = `$${total.toFixed(2)}`;
+
+      // ── Place order ──
+      document.getElementById("placeOrderBtn").addEventListener("click", () => {
+        // Persist final totals
+        order.subtotal = subtotal;
+        order.tax = tax;
+        order.total = total;
+        order.orderNo = "SPB-" + Date.now().toString().slice(-6);
+        sessionStorage.setItem("snowyPupOrder", JSON.stringify(order));
+        window.location.href = "../ReceiptPage/ReceiptPage.html";
+      });
+    </script>
+  </body>
+</html>
